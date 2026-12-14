@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build && cp dist/agentes.html dist/index.html",
     "preview": "vite preview"
   },
   "devDependencies": {
