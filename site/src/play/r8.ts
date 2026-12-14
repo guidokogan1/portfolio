@@ -209,10 +209,10 @@ function stackSection() {
 function railSection() {
   const panels = projects
     .map(
-      (project) => `<article class="rail-panel">
+      (project) => `<a class="rail-panel" href="case.html?p=${project.slug}">
         <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>${project.url ?? project.title.toLowerCase().replace(/\s/g, '') + '.com'}</span></div><img src="${project.image}" alt="${project.title}" loading="lazy" /></div>
-        <div class="rail-caption"><h3>${project.title}</h3>${tag(project)}<p>${project.role} · ${project.year}</p></div>
-      </article>`,
+        <div class="rail-caption"><h3>${project.title}</h3>${tag(project)}<p>${project.role} · ${project.year}</p><span class="rail-more">See the work <b>→</b></span></div>
+      </a>`,
     )
     .join('')
   return `<div class="rail-pin"><div class="rail-track"><div class="rail-head"><h2><span class="line"><span>Selected</span></span><span class="line"><span><em>work.</em></span></span></h2><p>Mostly for US startups. The ones marked in blue I also built and shipped.</p></div>${panels}</div></div>`

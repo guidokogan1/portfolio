@@ -13,7 +13,7 @@ export default defineConfig({
   build: {
     chunkSizeWarningLimit: 2000,
     rollupOptions: {
-      input: { agentes: page('agentes'), cv: page('cv') },
+      input: { agentes: page('agentes'), cv: page('cv'), case: page('case') },
     },
   },
 })

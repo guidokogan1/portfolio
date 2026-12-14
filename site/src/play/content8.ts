@@ -1,12 +1,14 @@
-export type Project = { title: string; role: string; year: string; image: string; mobile?: string; url?: string; text: string; built: boolean }
+export type Project = { slug: string; title: string; role: string; year: string; image: string; mobile?: string; url?: string; text: string; built: boolean }
 
 export const projects: Project[] = [
-  { title: 'BenefitFlow', role: 'Product design, design system and UI code', year: '2025 – now', image: 'work/benefitflow-1.jpg', mobile: 'work/benefitflow-mobile.jpg', text: 'B2B intelligence for employee benefits brokers.', built: true },
-  { title: 'Explorando con Sofi', role: 'Brand, design and code', year: 'Live', image: 'work/sofi-1.jpg', mobile: 'work/sofi-mobile.jpg', url: 'explorandoconsofi.com', text: 'Trip planning for families going to Disney and Universal.', built: true },
-  { title: 'Megatrade', role: 'Website', year: 'Live', image: 'work/megatrade-1.jpg', mobile: 'work/megatrade-mobile.jpg', url: 'revistamegatrade.com.ar', text: 'A magazine about ports, shipping and foreign trade.', built: true },
-  { title: 'Centr', role: 'Design system for app, web and marketing', year: '2024', image: 'work/centr-4.jpg', text: 'The wellness app founded by Chris Hemsworth.', built: false },
-  { title: 'YouScience', role: 'Design system', year: '2023', image: 'work/youscience-4.jpg', text: 'Career discovery for nearly a million students.', built: false },
-  { title: 'Ahead', role: 'Product design and design system', year: '2023', image: 'work/ahead-3.jpg', text: 'Mobile banking and short-term loans, by LendUp.', built: false },
+  { slug: 'benefitflow', title: 'BenefitFlow', role: 'Product design, design system and UI code', year: '2025 – now', image: 'work/benefitflow-1.jpg', mobile: 'work/benefitflow-mobile.jpg', text: 'B2B intelligence for employee benefits brokers.', built: true },
+  { slug: 'sofi', title: 'Explorando con Sofi', role: 'Brand, design and code', year: 'Live', image: 'work/sofi-1.jpg', mobile: 'work/sofi-mobile.jpg', url: 'explorandoconsofi.com', text: 'Trip planning for families going to Disney and Universal.', built: true },
+  { slug: 'megatrade', title: 'Megatrade', role: 'Website', year: 'Live', image: 'work/megatrade-1.jpg', mobile: 'work/megatrade-mobile.jpg', url: 'revistamegatrade.com.ar', text: 'A magazine about ports, shipping and foreign trade.', built: true },
+  { slug: 'centr', title: 'Centr', role: 'Design system for app, web and marketing', year: '2024', image: 'work/centr-4.jpg', text: 'The wellness app founded by Chris Hemsworth.', built: false },
+  { slug: 'youscience', title: 'YouScience', role: 'Design system', year: '2023', image: 'work/youscience-4.jpg', text: 'Career discovery for nearly a million students.', built: false },
+  { slug: 'ahead', title: 'Ahead', role: 'Product design and design system', year: '2023', image: 'work/ahead-3.jpg', text: 'Mobile banking and short-term loans, by LendUp.', built: false },
+  { slug: 'vecindary', title: 'Vecindary', role: 'Product design', year: '2023', image: 'work/vecindary-1.jpg', text: 'Networking and portfolio management for real estate professionals.', built: false },
+  { slug: 'creative-juice', title: 'Creative Juice', role: 'Product design and design system', year: '2023', image: 'work/creative-juice-1.jpg', text: 'Banking for content creators.', built: false },
 ]
 
 export const story = "Products, websites and design systems. I design them and I build them too, with a small team of AI agents that write the code, check every detail and take it live. The same eye, all the way to production."

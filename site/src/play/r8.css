@@ -2189,3 +2189,37 @@ body {
 .r8 .contact-links a:hover {
   background-size: 0 1px;
 }
+
+.rail-panel {
+  display: block;
+  color: inherit;
+}
+
+.rail-panel .browser {
+  transition: transform 1s var(--ease);
+}
+
+.rail-panel .browser > img {
+  transition: transform 1.4s var(--ease);
+}
+
+.rail-panel:hover .browser > img {
+  transform: scale(1.03);
+}
+
+.rail-more {
+  grid-column: 1 / -1;
+  margin-top: 14px;
+  font-size: 15px;
+  color: #fff;
+}
+
+.rail-more b {
+  display: inline-block;
+  font-weight: 400;
+  transition: transform 0.6s var(--ease);
+}
+
+.rail-panel:hover .rail-more b {
+  transform: translateX(6px);
+}
