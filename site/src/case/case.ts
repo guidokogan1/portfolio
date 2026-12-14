@@ -47,7 +47,7 @@ function gallery(shots: Shot[]) {
       continue
     }
     const partner = shots[position + 1]
-    if (!wide && partner && partner.kind !== 'phone') {
+    if (!wide && shot.kind === 'art' && partner?.kind === 'art') {
       rows.push(`<div class="row pair">${figure(shot)}${figure(partner)}</div>`)
       position++
     } else rows.push(`<div class="row single">${figure(shot)}</div>`)
@@ -62,7 +62,7 @@ const [cover, ...rest] = story.shots
 
 document.querySelector('main')!.innerHTML = `
   <section class="case-head">
-    <p class="case-meta reveal"><span>${pad(index + 1)} / ${pad(projects.length)}</span><span>${project.year}</span><span>${project.role}</span>${tag}</p>
+    <p class="case-meta reveal"><span>${pad(index + 1)} / ${pad(projects.length)}</span><span>${project.year}</span>${story.via ? `<span>${story.via}</span>` : ''}<span>${project.role}</span>${tag}</p>
     <h1><span class="line"><span>${project.title}</span></span></h1>
     <p class="case-intro reveal">${story.intro}</p>
     ${visit ? `<div class="case-links reveal">${visit}</div>` : ''}
@@ -72,6 +72,7 @@ document.querySelector('main')!.innerHTML = `
     <div class="reveal"><h2>The problem</h2><p>${story.problem}</p></div>
     <div><h2 class="reveal">What I did</h2><ol>${story.did.map((item, position) => `<li class="reveal"><span>${pad(position + 1)}</span><p>${item}</p></li>`).join('')}</ol></div>
   </section>
+  ${story.stats ? `<section class="case-stats">${story.stats.map((stat) => `<div class="reveal"><b>${stat.value}</b><span>${stat.label}</span></div>`).join('')}</section>` : ''}
   <section class="case-gallery">${gallery(rest)}${story.note ? `<p class="case-note">${story.note}</p>` : ''}</section>
   <a class="case-next" href="case.html?p=${next.slug}">
     <span class="case-next-label">Next project</span>

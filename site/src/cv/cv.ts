@@ -15,7 +15,7 @@ const links = [`<a class="pill dark" href="mailto:${email}">${email} <i>•</i><
 
 const roles = experience
   .map(
-    (role) => `<li class="cv-row reveal"><span class="cv-years">${role.years}</span><div><h3>${role.slug ? `<a href="case.html?p=${role.slug}">${role.company}</a>` : role.company}</h3><p class="cv-title">${role.title}</p></div><ul class="cv-points">${role.points.map((point) => `<li>${point}</li>`).join('')}</ul></li>`,
+    (role) => `<li class="cv-row reveal"><span class="cv-years">${role.years}</span><div><h3>${role.slug ? `<a href="case.html?p=${role.slug}">${role.company}</a>` : role.company}</h3><p class="cv-title">${role.title}</p></div><div class="cv-detail"><ul class="cv-points">${role.points.map((point) => `<li>${point}</li>`).join('')}</ul>${role.clients ? `<ol class="cv-clients">${role.clients.map((client) => `<li><div class="cv-client-head"><h4>${client.slug ? `<a href="case.html?p=${client.slug}">${client.company}</a>` : client.company}</h4><span>${client.years}</span></div><p class="cv-client-title">${client.title}</p><p>${client.text}</p></li>`).join('')}</ol>` : ''}</div></li>`,
   )
   .join('')
 

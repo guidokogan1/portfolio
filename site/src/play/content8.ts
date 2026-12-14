@@ -1,7 +1,7 @@
 export type Project = { slug: string; title: string; role: string; year: string; image: string; mobile?: string; url?: string; text: string; built: boolean }
 
 export const projects: Project[] = [
-  { slug: 'benefitflow', title: 'BenefitFlow', role: 'Product design, design system and UI code', year: '2025 – now', image: 'work/benefitflow-1.jpg', mobile: 'work/benefitflow-mobile.jpg', text: 'B2B intelligence for employee benefits brokers.', built: true },
+  { slug: 'benefitflow', title: 'BenefitFlow', role: 'Product design, design system and UI code', year: '2025 – now', image: 'work/benefitflow-1.jpg', text: 'B2B intelligence for employee benefits brokers.', built: true },
   { slug: 'sofi', title: 'Explorando con Sofi', role: 'Brand, design and code', year: 'Live', image: 'work/sofi-1.jpg', mobile: 'work/sofi-mobile.jpg', url: 'explorandoconsofi.com', text: 'Trip planning for families going to Disney and Universal.', built: true },
   { slug: 'megatrade', title: 'Megatrade', role: 'Website', year: 'Live', image: 'work/megatrade-1.jpg', mobile: 'work/megatrade-mobile.jpg', url: 'revistamegatrade.com.ar', text: 'A magazine about ports, shipping and foreign trade.', built: true },
   { slug: 'centr', title: 'Centr', role: 'Design system for app, web and marketing', year: '2024', image: 'work/centr-4.jpg', text: 'The wellness app founded by Chris Hemsworth.', built: false },

@@ -6,6 +6,8 @@ export type Case = {
   did: string[]
   shots: Shot[]
   note?: string
+  via?: string
+  stats?: { value: string; label: string }[]
 }
 
 export const cases: Record<string, Case> = {
@@ -20,10 +22,8 @@ export const cases: Record<string, Case> = {
     shots: [
       { src: 'work/benefitflow-2.jpg', caption: 'Search, filtered down to who renews next', kind: 'screen' },
       { src: 'work/benefitflow-1.jpg', caption: 'The employer profile', kind: 'screen' },
-      { src: 'work/benefitflow-5.jpg', caption: 'A signal, and why it matters', kind: 'screen' },
+      { src: 'work/benefitflow-5.jpg', caption: 'A signal, and why it matters, up close', kind: 'art' },
       { src: 'work/benefitflow-3.jpg', caption: 'Asking about a company, right from its profile', kind: 'screen' },
-      { src: 'work/benefitflow-mobile.jpg', caption: 'Search on the phone', kind: 'phone' },
-      { src: 'work/benefitflow-mobile-2.jpg', caption: 'The profile on the phone', kind: 'phone' },
       { src: 'work/benefitflow-4.jpg', caption: 'Lists that stay in sync with the CRM', kind: 'screen' },
       { src: 'work/benefitflow-6.jpg', caption: 'The design system', kind: 'screen' },
     ],
@@ -36,6 +36,11 @@ export const cases: Record<string, Case> = {
       'The brand and the site, designed and built from scratch, then moved from Webflow to Astro so it is faster and fully hers.',
       'Month-by-month guides and price notes, each one ending in a quote form already filled in with what the reader was looking at.',
       'A quote generator: she describes the trip in a chat and gets a branded PDF ready to send.',
+    ],
+    stats: [
+      { value: '80+', label: 'families have traveled with Sofi' },
+      { value: '199', label: 'pages live: guides, price notes and deals' },
+      { value: '1 chat', label: 'to turn a trip into a branded quote' },
     ],
     shots: [
       { src: 'work/sofi-1.jpg', caption: 'The home page', kind: 'screen' },
@@ -52,6 +57,11 @@ export const cases: Record<string, Case> = {
       'A reading layout for long news on ports and trade that works on a phone.',
       'Now designing the next version: a news platform with an editor in Spanish and a newsletter that builds itself.',
     ],
+    stats: [
+      { value: '30+', label: 'years in print, now on the web' },
+      { value: '34', label: 'sponsors on the site' },
+      { value: '2', label: 'editors, no developers needed' },
+    ],
     shots: [
       { src: 'work/megatrade-1.jpg', caption: 'The front page', kind: 'screen' },
       { src: 'work/megatrade-mobile.jpg', caption: 'On the phone', kind: 'phone' },
@@ -59,6 +69,7 @@ export const cases: Record<string, Case> = {
     ],
   },
   centr: {
+    via: 'With Qubika',
     intro: 'The wellness app founded by Chris Hemsworth: workouts, nutrition and mindfulness in one place.',
     problem: 'One design system had to cover the app, the marketing site and the marketing materials. Three surfaces, different constraints, different teams.',
     did: [
@@ -76,6 +87,7 @@ export const cases: Record<string, Case> = {
     ],
   },
   youscience: {
+    via: 'With Qubika',
     intro: 'Career discovery for nearly a million students. It finds their aptitudes and connects them to real careers.',
     problem: 'Several products had grown apart, each with its own look. YouScience needed one system for a consistent experience across the whole platform.',
     did: [
@@ -93,6 +105,7 @@ export const cases: Record<string, Case> = {
     ],
   },
   ahead: {
+    via: 'With Qubika',
     intro: 'Mobile banking and short-term loans for people with lower credit scores, by LendUp.',
     problem: 'The MVP launched without a design library, and the inconsistencies showed in every screen.',
     did: [
@@ -110,6 +123,7 @@ export const cases: Record<string, Case> = {
     ],
   },
   vecindary: {
+    via: 'Freelance',
     intro: 'A platform for real estate professionals to meet, share listings and manage their property portfolio.',
     problem: 'Agents and brokers needed one place to connect with each other and run their listings, without the busywork.',
     did: [
@@ -127,6 +141,7 @@ export const cases: Record<string, Case> = {
     ],
   },
   'creative-juice': {
+    via: 'With Qubika',
     intro: 'Banking for content creators: earnings, brand payments and bookkeeping in one place.',
     problem: 'Creators get paid by many brands at once, and the usual banking tools were not made for that.',
     did: [

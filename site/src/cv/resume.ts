@@ -12,14 +12,25 @@ export const help = [
   'Product thinking, a strong visual eye and system-level thinking: interfaces that are clear for the people who use them and efficient for the teams who build them.',
 ]
 
-export type Role = { years: string; company: string; title: string; points: string[]; slug?: string }
+export type Client = { years: string; company: string; title: string; text: string; slug?: string }
+
+export type Role = { years: string; company: string; title: string; points: string[]; slug?: string; clients?: Client[] }
 
 export const experience: Role[] = [
   { years: '2025 – now', company: 'BenefitFlow', title: 'Senior Product Designer', slug: 'benefitflow', points: ['Core product experiences for a B2B intelligence platform for benefits brokers: search, employer profiles, signals and lists.', 'I own the design system, prototype in code and ship UI to production with the engineering team.'] },
-  { years: '2024 – 2025', company: 'Centr', title: 'UI Specialist & Product Designer', slug: 'centr', points: ['One design system for the app, the marketing site and the marketing materials of the wellness app founded by Chris Hemsworth.', 'Documented every component and workflow for designers, developers and PMs.'] },
-  { years: '2023 – 2024', company: 'Vecindary', title: 'Senior Product Designer', slug: 'vecindary', points: ['Led product design for a real estate platform: search, discovery and listing management.', 'Surveys and interviews with agents and brokers shaped what we built.'] },
-  { years: '2021 – 2023', company: 'Creative Juice', title: 'Product Designer', slug: 'creative-juice', points: ['Banking for content creators, from early concepts to shipped features.', 'Taxes, invoices, multiple accounts and automatic bookkeeping, on a design system built to scale.'] },
-  { years: '2020 – 2025', company: 'Qubika', title: 'Tech Lead & Senior Product Designer', points: ['Product design and design systems for startups across industries, YouScience and Ahead among them.'] },
+  {
+    years: '2020 – 2025',
+    company: 'Qubika',
+    title: 'Tech Lead & Senior Product Designer',
+    points: ['A software company that builds products for US startups. Product design and design systems for its clients:'],
+    clients: [
+      { years: '2024 – 2025', company: 'Centr', title: 'UI Specialist & Product Designer', slug: 'centr', text: 'One design system for the app, the marketing site and the marketing materials of the wellness app founded by Chris Hemsworth.' },
+      { years: '2023', company: 'YouScience', title: 'Design system', slug: 'youscience', text: 'One system to unify the products of a career discovery platform for nearly a million students.' },
+      { years: '2023', company: 'Ahead by LendUp', title: 'Product design and design system', slug: 'ahead', text: 'Mobile banking and short-term loans: a design system for the MVP, then research-led features after launch.' },
+      { years: '2021 – 2023', company: 'Creative Juice', title: 'Product Designer', slug: 'creative-juice', text: 'Banking for content creators, from early concepts to shipped features.' },
+    ],
+  },
+  { years: '2023 – 2024', company: 'Vecindary', title: 'Senior Product Designer · Freelance', slug: 'vecindary', points: ['Led product design for a real estate platform: search, discovery and listing management.', 'Surveys and interviews with agents and brokers shaped what we built.'] },
 ]
 
 export const skills: [string, string[]][] = [
