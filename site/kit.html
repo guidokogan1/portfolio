@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guido Kogan — Design engineer</title>
+  </head>
+  <body class="kit">
+    <header class="top">
+      <a class="logo" href="#">guido <em>kogan</em></a>
+      <nav class="menu"><a href="#">Work</a><a href="#">About</a><a href="#">Lab</a><a href="#">Contact</a></nav>
+    </header>
+    <section class="hero">
+      <canvas class="scene"></canvas>
+      <h1 class="giant"><span class="line"><span>Design</span></span><span class="line"><span><em>that</em> ships</span></span></h1>
+      <p class="hint" data-thread-x="0" data-thread-y="0.5">Click anywhere to shake the kit</p>
+    </section>
+    <section class="kit-legend">
+      <p class="kit-intro">Six pieces, one way of working. Every piece in the pile is a tool I pick up every day.</p>
+      <ol class="pieces">
+        <li data-thread-x="0.5" data-thread-y="0.1"><b>↖</b><h3>Cursor</h3><p>I design it first, in the browser when I can.</p></li>
+        <li><b>⌘</b><h3>Command</h3><p>Then I direct the agents that write the code.</p></li>
+        <li><b>✓</b><h3>Check</h3><p>I review every line before it goes out.</p></li>
+        <li><b>+</b><h3>Plus</h3><p>And it ships. Then the next thing.</p></li>
+        <li><b>G</b><h3>G</h3><p>The signature.</p></li>
+        <li data-thread-x="0.5" data-thread-y="0.9"><b>K</b><h3>K</h3><p>The other half of it.</p></li>
+      </ol>
+    </section>
+    <section class="posts">
+      <h2><span class="line"><span>The same kit</span></span><span class="line"><span>makes every <em>piece</em></span></span></h2>
+      <div class="post-row">
+        <article class="post blue"><b>✓</b><p>Shipped<br />Account search v2</p><span>guido kogan</span></article>
+        <article class="post white" data-thread-x="0.5" data-thread-y="0.5"><b>⌘</b><p>Twelve agents,<br />one release</p><span>guido kogan</span></article>
+        <article class="post black"><b>+</b><p>New in the lab:<br />agent console</p><span>guido kogan</span></article>
+      </div>
+    </section>
+    <section class="works">
+      <h2>Selected work</h2>
+      <div class="work-list"></div>
+    </section>
+    <footer class="end" data-thread-x="0.5" data-thread-y="0.3">
+      <h2>Pick up a <em>piece</em></h2>
+      <a href="#">hello@guidokogan.com</a>
+    </footer>
+    <nav class="variants" aria-label="Variants"><a href="conectores.html">A · Conectores</a><a href="kit.html" aria-current="true">B · Kit</a><a href="enjambre.html">C · Enjambre</a></nav>
+    <script type="module" src="/src/play/kit.ts"></script>
+  </body>
+</html>

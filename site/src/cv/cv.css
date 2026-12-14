@@ -1,0 +1,285 @@
+.cv-page {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22vh 6vw 10vh;
+}
+
+.cv .top .print {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.cv-head h1 {
+  font-size: clamp(48px, 6.2vw, 100px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.cv-head h1 em {
+  color: var(--blue);
+}
+
+.cv-intro {
+  max-width: 640px;
+  margin-top: 40px;
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.cv-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.cv-section {
+  margin-top: 16vh;
+}
+
+.cv-section h2 {
+  font-size: clamp(30px, 3.4vw, 52px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  margin-bottom: 28px;
+}
+
+.cv-list {
+  list-style: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+.cv-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 3vw;
+  align-items: baseline;
+  padding: 28px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.cv-years {
+  font-size: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cv-row h3 {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.cv-row h3 a {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.6s var(--ease);
+}
+
+.cv-row h3 a:hover {
+  background-size: 100% 1px;
+}
+
+.cv-title {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.cv-text {
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.cv-skills {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3vw;
+  border-top: 1px solid var(--rule);
+  padding-top: 28px;
+}
+
+.cv-skills h4 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.cv-skills span {
+  display: block;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.cv-foot {
+  margin-top: 16vh;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1.2s var(--ease), transform 1.4s var(--ease);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 1180px) and (min-width: 761px) {
+  .cv-row {
+    grid-template-columns: 140px minmax(0, 1fr);
+  }
+
+  .cv-row .cv-text {
+    grid-column: 2;
+  }
+
+  .cv-skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
+  }
+}
+
+@media (max-width: 760px) {
+  .cv-page {
+    padding: 18vh 20px 8vh;
+  }
+
+  .cv .top .pill.light {
+    display: none;
+  }
+
+  .cv-head h1 {
+    font-size: 13vw;
+  }
+
+  .cv-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .cv-skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 36px;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm;
+  }
+
+  .top,
+  .aura,
+  .cv-foot,
+  .cv::after {
+    display: none !important;
+  }
+
+  body.cv {
+    background: #fff;
+  }
+
+  .cv-page {
+    padding: 0;
+    max-width: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .cv-head h1 {
+    font-size: 44px;
+  }
+
+  .cv-head .line > span {
+    transform: none !important;
+  }
+
+  .cv-intro {
+    margin-top: 18px;
+    font-size: 15px;
+  }
+
+  .cv-links .pill {
+    padding: 0;
+    height: auto;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    font-size: 13px;
+    margin-right: 14px;
+  }
+
+  .cv-section {
+    margin-top: 28px;
+    break-inside: avoid-page;
+  }
+
+  .cv-section h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+
+  .cv-row,
+  .cv-row .cv-text {
+    grid-column: auto;
+  }
+
+  .cv-row {
+    grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.3fr);
+    padding: 11px 0;
+    break-inside: avoid;
+  }
+
+  .cv-row h3 {
+    font-size: 16px;
+  }
+
+  .cv-title,
+  .cv-years,
+  .cv-text {
+    font-size: 12px;
+  }
+
+  .tag.built {
+    font-size: 10px;
+    padding: 3px 7px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cv-skills {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-top: 12px;
+  }
+
+  .cv-skills h4 {
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+
+  .cv-skills span {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .cv-foot {
+    margin-top: 28px;
+    font-size: 11px;
+  }
+}

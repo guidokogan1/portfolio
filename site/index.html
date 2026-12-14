@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guido Kogan · Design engineer</title>
+    <meta name="claude:search" content="An immersive portfolio prototype for a design engineer. Scrolling travels a camera along a glowing 3D line that turns from a sketch into a lab and then a shipped product, ending in a gallery of curved project panels. Three identity options can be switched live. An award-style WebGL portfolio, similar to studio sites with 3D scroll storytelling." />
+  </head>
+  <body>
+    <canvas id="gl"></canvas>
+    <header class="bar">
+      <span>Guido Kogan</span>
+      <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="kick">Design engineer · Buenos Aires</p>
+        <h1 class="split">Guido<br />Kogan</h1>
+        <p class="lede">I direct the work from the first stroke to the shipped product.</p>
+        <span class="hint">Scroll</span>
+      </section>
+      <section class="step left" id="about"><h2 class="split">It starts as a stroke.</h2><p>A rough idea, drawn fast, argued with, redrawn.</p></section>
+      <section class="step right"><h2 class="split">Then it becomes a lab.</h2><p>Real components, real data, something the team can click instead of read.</p></section>
+      <section class="step left"><h2 class="split">Then it ships.</h2><p>Same hands, same system, all the way to production.</p></section>
+      <section class="work" id="work">
+        <h2 class="split">Selected work</h2>
+        <ol id="cases"></ol>
+      </section>
+      <section class="step center" id="contact"><h2 class="split">Let's build the next one.</h2><p class="note">Prototype. Copy, screens and contact are placeholders.</p></section>
+    </main>
+    <div class="ids" role="group" aria-label="Identity">
+      <button data-id="cobalt" aria-pressed="true"><i></i>A</button>
+      <button data-id="tomato" aria-pressed="false"><i></i>B</button>
+      <button data-id="night" aria-pressed="false"><i></i>C</button>
+    </div>
+    <div class="cursor" aria-hidden="true"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

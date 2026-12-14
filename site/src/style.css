@@ -1,0 +1,92 @@
+:root {
+  --bg: #ecebe7;
+  --ink: #0d0d0f;
+  --accent: #2b3bff;
+  --muted: #84837f;
+  --display: "Inter Tight Variable", system-ui, sans-serif;
+  --text: "Inter Tight Variable", system-ui, sans-serif;
+  --dweight: 600;
+  --dtrack: -0.055em;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+
+body {
+  font: 17px/1.5 var(--text);
+  overflow-x: clip;
+  transition: background-color 0.6s, color 0.6s;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+#gl { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; display: block; }
+
+.bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 3;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 22px 4vw; font-size: 14px; mix-blend-mode: difference; color: #fff;
+}
+.bar nav { display: flex; gap: 28px; }
+
+main { position: relative; z-index: 1; pointer-events: none; }
+main a, main button { pointer-events: auto; }
+
+section { min-height: 100vh; padding: 12vh 4vw; display: flex; flex-direction: column; justify-content: flex-end; position: relative; }
+
+h1, h2 {
+  font-family: var(--display); font-weight: var(--dweight); letter-spacing: var(--dtrack);
+  margin: 0; line-height: 0.88;
+}
+
+.hero h1 { font-size: clamp(72px, 15vw, 260px); }
+.hero .kick { margin: 0 0 2vh; font-size: 14px; color: var(--muted); }
+.hero .lede { max-width: 26ch; font-size: clamp(18px, 1.6vw, 24px); margin: 4vh 0 0; }
+.hero .hint { position: absolute; right: 4vw; bottom: 12vh; font-size: 13px; color: var(--muted); }
+
+.step h2 { font-size: clamp(44px, 7vw, 120px); max-width: 11ch; }
+.step p { max-width: 32ch; margin: 3vh 0 0; font-size: clamp(16px, 1.3vw, 20px); color: var(--muted); }
+.step.right { align-items: flex-end; text-align: right; }
+.step.center { align-items: center; text-align: center; justify-content: center; }
+.step.center h2 { max-width: 14ch; }
+.note { font-size: 13px !important; }
+
+.work { min-height: 220vh; justify-content: flex-start; padding-top: 18vh; }
+.work h2 { font-size: clamp(44px, 7vw, 120px); position: sticky; top: 14vh; }
+.work ol { list-style: none; margin: 0; padding: 0; position: sticky; top: 50vh; max-width: 380px; }
+.work li { display: flex; gap: 16px; align-items: baseline; padding: 10px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); font-size: 18px; opacity: 0.35; transition: opacity 0.3s; }
+.work li.on { opacity: 1; }
+.work li small { font-size: 12px; color: var(--muted); width: 22px; }
+
+.split .line { overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+
+.ids {
+  position: fixed; left: 4vw; bottom: 22px; z-index: 3; display: flex; gap: 6px;
+  padding: 5px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 70%, transparent);
+  backdrop-filter: blur(10px); border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.ids button {
+  font: 500 13px var(--text); color: var(--ink); background: none; border: 0; cursor: pointer;
+  display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; border-radius: 999px;
+}
+.ids button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.ids i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.ids [data-id="cobalt"] i { background: #2b3bff; }
+.ids [data-id="tomato"] i { background: #ff4b2b; }
+.ids [data-id="night"] i { background: #0c0d0f; box-shadow: inset 0 0 0 1.5px #f4f1ea; }
+
+.cursor {
+  position: fixed; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; z-index: 4;
+  border-radius: 50%; border: 1.5px solid var(--accent); pointer-events: none;
+  transition: width 0.25s, height 0.25s, margin 0.25s, background-color 0.25s;
+}
+.cursor.big { width: 74px; height: 74px; margin: -37px 0 0 -37px; background: color-mix(in srgb, var(--accent) 18%, transparent); }
+
+@media (hover: none) { .cursor { display: none; } }
+
+@media (max-width: 700px) {
+  .step.right { align-items: flex-start; text-align: left; }
+  .work ol { top: 52vh; }
+}
