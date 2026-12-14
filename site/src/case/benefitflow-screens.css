@@ -1,0 +1,117 @@
+@font-face {
+  font-family: "BF icons";
+  src: url("../../node_modules/@phosphor-icons/web/src/regular/Phosphor.woff2") format("woff2");
+}
+
+/* A fixed desktop canvas scaled to the figure or the zoom viewer. */
+.bui {
+  --line: #d8e0ee;
+  --secondary: #486184;
+  --primary: #144fdc;
+  --edge: #f6f8fc;
+  display: flex;
+  font: 500 1.1cqw/1.35 'Inter Tight Variable', sans-serif;
+  color: #10203c;
+  letter-spacing: .005em;
+  text-align: left;
+  white-space: nowrap;
+}
+.bui :is(b,strong) { font-weight: 600 }
+.bui-icon { font: 1.24em/1 'BF icons'; color: #264980; vertical-align: middle }
+.bui-orb {
+  display: inline-block;
+  width: 1.18em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 65% 28%, white, transparent 30%),
+    linear-gradient(140deg,#0386f9 10%,#55cfe8 45%,#287df6 90%);
+}
+.bui-feed { background: var(--edge); padding: .55em .55em .55em 0; border-radius: 1em }
+.bui-nav {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 15em;
+  background: var(--edge);
+  padding-inline: .6em;
+}
+.bui-nav > :is(strong,span), .bui-action, .bui-prompts > span, .bui-toolbar, .bui-input, .bui-ask {
+  display: flex;
+  align-items: center;
+  gap: .54em;
+  padding: .58em;
+  border-radius: .45em;
+}
+.bui-nav > strong { font-size: 1.25em; color: #071324; letter-spacing: -.04em; padding: .26em .36em .75em; gap: .3em; font-weight: 740 }
+.bui-nav svg { width: 1.26em }
+.bui-nav .bui-find, .bui-nav .bui-ad, .bui-person, .bui-action, .bui-prompts > span, .bui-ask, .bui-input {
+  border: .07em solid #c9d5e9;
+  background: white;
+}
+.bui-nav .bui-find { margin: .5em 0 1em; color: var(--secondary); height: 2.8em }
+.bui-nav small, .bui-nav .bui-icon:not(:first-child), .bui-ask .bui-icon, .bui-toolbar .bui-icon:nth-child(2), .bui-input .bui-icon { margin-left: auto }
+.bui-nav small { background: var(--edge); padding: .23em }
+.bui-nav .active, .bui-sub b { color: var(--primary); background: #eaf0fe }
+.bui-nav .active i { color: inherit }
+.bui-nav .bui-sub { display: grid; gap: 0; padding: 0; border-left: .08em solid var(--line); margin-left: 1em }
+.bui-sub > * { padding: .5em .9em; border-radius: .4em }
+.bui-spacer { flex: 1 }
+.bui-nav .bui-ad { font-size: .9em; white-space: normal; padding: 1em .65em; margin-bottom: 1em }
+.bui-person { margin-top: .5em }
+.bui-person b, .bui-faces b { display: grid; place-items: center; font-size: .9em; width: 2.45em; aspect-ratio: 1; background: #e7eef9; border-radius: 50% }
+.bui-main { flex: 1; background: white; padding: 3em 2.1em 1.65em; border-radius: .5em; border: .07em solid var(--line) }
+.bui-greeting, .bui-subtitle { display: block; text-align: center }
+.bui-greeting { font-size: 1.9em; letter-spacing: -.03em; font-weight: 640 }
+.bui-subtitle { margin: .7em auto 1.1em; color: var(--secondary) }
+.bui-subtitle b, .bui-ask i, .bui-prompts i { color: var(--primary) }
+.bui .bui-ask { margin: 0 auto 3.3em; width: 59%; padding: .75em; gap: 1em; color: #62799e; border-radius: .85em }
+.bui-ask .bui-orb { width: 1.75em }
+.bui-ask i:last-child, .bui-input i { padding: .42em; background: #edf3ff; border-radius: .32em }
+.bui-title { display: flex; align-items: center; justify-content: space-between; font-size: 1.55em; letter-spacing: -.025em; font-weight: 650 }
+.bui-title > span { font-size: .63em; border: .2em solid #eef2f8; border-radius: .5em; padding-left: .65em; letter-spacing: normal; font-weight: 550 }
+.bui-title > span > span { display: inline-block; color: var(--secondary); background: #eef2f8; margin-left: .8em; padding: .5em .8em }
+.bui-description, .bui-tabs { color: var(--secondary) }
+.bui-tabs { display: flex; gap: 1.1em; margin: 1.4em 0; border-bottom: .08em solid var(--line); align-items: center; padding-left: .75em }
+.bui-tabs b { color: #17233c; padding: .85em .5em; border-bottom: .16em solid var(--primary) }
+.bui-table { display: block; border-radius: .72em; border: .08em solid var(--line); overflow: hidden }
+.bui-row { display: grid; grid-template-columns: 2.5em 1fr 5em 8em 8em 9em; align-items: center; padding: 1.01em .8em }
+.bui-row:first-child { background: var(--edge); font-weight: 600; padding-block: .88em }
+.bui-row + .bui-row { border-top: .07em solid var(--line) }
+.bui-row > span:first-child { width: 1.24em; aspect-ratio: 1; border-radius: .26em; border: .08em solid #c1cde1 }
+.bui-row > span:nth-child(n+3) { justify-self: center }
+.bui-row > span:last-child { justify-self: end }
+.bui-company { display: block; color: var(--secondary); line-height: 1.52 }
+.bui-company :is(b, span) { display: block; color: #14223c }
+.bui-company span { margin-top: .48em }
+.bui-company strong { float: left; display: grid; place-items: center; width: 2.9em; aspect-ratio: 1; margin-right: .84em; color: #2152d9; border: .08em solid var(--line); border-radius: .45em }
+.bui-row:nth-child(3) strong { color: #ac501b }
+.bui-row:nth-child(4) strong { color: #037f86 }
+.bui-fit, .bui-signal { color: #066847; background: #e1f6ea; padding: .23em .42em; border-radius: .35em }
+.bui-signal { background: #ffefdc; color: #9c480c; font-size: .95em }
+.bui-faces { display: flex }
+.bui-faces b + b { margin-left: -.32em; background: #d5f0f0; box-shadow: 0 0 0 .15em #fff }
+
+/* The two smaller studies use equal-height frames. */
+.bui-side, .bui-agent { font-size: 2.52cqw; height: 46em }
+.bui-side { justify-content: center; gap: 2.7em }
+.bui-side .bui-nav, .bui-agent { border-radius: .9em; box-shadow: 0 1.25em 3em #12294b20, 0 .2em .6em #1329510a; padding: .84em }
+.bui-side .bui-nav { width: 16.4em }
+.bui-side .bui-nav > span:not(.bui-sub,.bui-spacer) { padding-block: .44em }
+.bui-side .bui-sub > * { padding-block: .37em }
+.bui-side .bui-spacer { padding: 0 }
+.bui-side .bui-rail { width: 3.9em; padding-inline: .45em }
+.bui-rail > span:not(.bui-find, .bui-person) { font-size: 0 }
+.bui-rail > span:not(.bui-find) i { font-size: 3.22cqw }
+.bui-rail > span i:nth-child(2) { display: none }
+.bui-rail > :is(span,strong) { justify-content: center; height: 6.35cqw }
+.bui-rail .bui-find { height: 2.8em }
+.bui-rail .bui-person { padding: 0; border: none; background: transparent; height: 3.6em }
+.bui-rail .active { border-radius: 1.2cqw }
+.bui.bui-agent { flex-direction: column; width: 30em; background: linear-gradient(148deg,#e2ecff,white 42%); padding: 0; overflow: hidden }
+.bui-toolbar { background: white; border-bottom: .08em solid var(--line); border-radius: 0; padding: 1.35em; gap: 1.25em }
+.bui-toolbar i:first-child { font-size: .8em; margin-left: -1em }
+.bui-welcome { padding: 1.35em; margin-block: auto 2.4em }
+.bui-welcome strong { display: block; font-size: 1.65em; letter-spacing: -.03em; margin-bottom: .2em }
+.bui-prompts { display: flex; flex-wrap: wrap; gap: .6em; margin-top: 1.6em }
+.bui-prompts > span { padding: .74em .72em }
+.bui-agent .bui-input { margin: 1.35em; border-color: var(--primary); color: var(--secondary); padding: .8em 1em }
