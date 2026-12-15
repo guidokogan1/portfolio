@@ -20,11 +20,10 @@
 }
 
 .case-head h1 {
-  margin-top: 28px;
   font-size: clamp(64px, 10vw, 168px);
   font-weight: 500;
   line-height: 0.95;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
@@ -181,27 +180,7 @@
   overflow: hidden;
 }
 
-.case-next::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  top: -30%;
-  right: -10%;
-  width: 60vw;
-  height: 60vw;
-  border-radius: 50%;
-  background: var(--cobalt);
-  filter: blur(140px);
-  opacity: 0.32;
-}
-
-.case-next-label {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.6);
-}
-
 .case-next-title {
-  margin-top: 18px;
   font-size: clamp(48px, 7vw, 120px);
   font-weight: 500;
   line-height: 0.98;
@@ -212,6 +191,10 @@
   margin-top: 18px;
   font-size: 15px;
   color: rgba(255, 255, 255, 0.62);
+}
+
+.case-next-meta + .case-next-meta {
+  margin-top: 4px;
 }
 
 .case-next-shot {
@@ -234,10 +217,19 @@
 }
 
 .case-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
   padding: 10vh 6vw 8vh;
   font-size: 14px;
   color: var(--muted);
-  text-align: center;
+}
+
+.case-foot a:hover,
+.case-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .case-foot a {

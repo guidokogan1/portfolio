@@ -1,6 +1,6 @@
-import '@fontsource-variable/inter-tight'
-import '@fontsource/instrument-serif/400.css'
-import '@fontsource/instrument-serif/400-italic.css'
+import '@fontsource/ibm-plex-sans/400.css'
+import '@fontsource/ibm-plex-sans/500.css'
+import '@fontsource/ibm-plex-sans/600.css'
 import '../play/play.css'
 import '../play/r7.css'
 import '../play/r8.css'
@@ -60,18 +60,16 @@ function gallery(shots: Shot[]) {
   return rows.join('')
 }
 
-const tag = project.built ? '<i class="tag built">Designed and built</i>' : '<i class="tag">Designed</i>'
-const visit = project.url ? `<a class="pill light" href="https://${project.url}" target="_blank" rel="noopener">Visit ${project.url}<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>` : ''
+const visit = project.url ? `<a class="pill light" href="https://${project.url}" target="_blank" rel="noopener">Visit ${project.url}</a>` : ''
 const [cover, ...rest] = story.shots
 
 const stats = () => (story.stats ? `<section class="case-stats">${story.stats.map((stat) => `<div class="reveal"><b>${stat.value}</b><span>${stat.label}</span></div>`).join('')}</section>` : '')
 
 const standardCase = () => `
   <section class="case-head">
-    <p class="case-meta reveal"><span>${pad(index + 1)} / ${pad(projects.length)}</span><span>${project.year}</span>${story.via ? `<span>${story.via}</span>` : ''}<span>${project.role}</span>${tag}</p>
     <h1><span class="line"><span>${project.title}</span></span></h1>
     <p class="case-intro reveal">${story.intro}</p>
-    ${visit ? `<div class="case-links reveal">${visit}${isSofi ? '<a href="#team">Meet the team ↓</a><a href="#analytics">See the numbers ↓</a>' : ''}</div>` : ''}
+    ${visit ? `<div class="case-links reveal">${visit}${isSofi ? '<a href="#team">Meet the team</a><a href="#analytics">See the numbers</a>' : ''}</div>` : ''}
   </section>
   ${isSofi ? stats() : ''}
   <section class="case-cover${isSofi ? ' sf-cover' : ''}">${figure(cover)}</section>
@@ -87,12 +85,12 @@ const standardCase = () => `
 document.querySelector('main')!.innerHTML = `
   ${isBenefitFlow ? benefitFlowStory(story) : standardCase()}
   <a class="case-next" href="case.html?p=${next.slug}">
-    <span class="case-next-label">Next project</span>
     <span class="case-next-title"><span class="line"><span>${next.title}</span></span></span>
-    <span class="case-next-meta">${next.role} · ${next.year}</span>
+    <span class="case-next-meta">${next.role}</span>
+    <span class="case-next-meta">${next.year}</span>
     <span class="case-next-shot"><img src="${next.image}" alt="" loading="lazy" /></span>
   </a>
-  <footer class="case-foot">Guido Kogan · <a href="mailto:${email}">${email}</a> · <a href="cv.html">Résumé</a></footer>`
+  <footer class="case-foot"><a href="mailto:${email}">${email}</a><a href="cv.html">Résumé</a></footer>`
 
 if (isSofi) bindSofiStory()
 if (isBenefitFlow) bindBenefitFlow()
@@ -100,12 +98,6 @@ const interactive = isSofi || isBenefitFlow
 if (interactive && location.hash) {
   document.fonts.ready.then(() => document.getElementById(location.hash.slice(1))?.scrollIntoView())
 }
-
-const aura = document.createElement('div')
-aura.className = 'aura'
-aura.setAttribute('aria-hidden', 'true')
-aura.innerHTML = '<i></i><i></i><i></i>'
-document.body.prepend(aura)
 
 if (!mobile && !(interactive && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
   const lenis = new Lenis({ lerp: 0.09, anchors: interactive })
