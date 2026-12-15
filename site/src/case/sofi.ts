@@ -101,11 +101,11 @@ const insights = [
   },
   {
     label: 'Sources',
-    title: 'Which app sent them?',
-    text: 'GA4 labeled 28 of 37 requests as direct. Some apps hide the source of a visit. I added a check for Instagram, TikTok and Facebook browsers so Sofi can see which app sent someone, even when the link has no campaign tag.',
-    metric: 'marked as direct',
-    values: [['Direct', 28], ['Instagram', 7], ['Search', 2]],
-    note: 'GA4 session source for people who submitted, before the tracking change. Search includes Google and Bing.',
+    title: 'Most families find her on Google.',
+    text: 'Search brings more visitors than every other channel combined. The 147 guides are written around the questions families type. I also taught the site to spot Instagram, TikTok and Facebook browsers, so those visits stop hiding as direct.',
+    metric: 'came from search',
+    values: [['Search', 451], ['Direct', 348], ['Social and other', 49]],
+    note: 'GA4 users by channel. Over the last 12 months, search brought 14,328 of 20,084 visitors (71%).',
   },
 ] as const
 
@@ -113,10 +113,11 @@ function dial(insight: typeof insights[number]) {
   const total = insight.values.reduce((sum, [, count]) => sum + count, 0)
   const main = insight.values[0][1]
   // Each radial stroke is one user. Keep an open gap between adjacent strokes.
-  const ticks = insight.values.flatMap(([, count], group) => Array<number>(count).fill(group))
+  const scale = total > 120 ? 100 / total : 1
+  const ticks = insight.values.flatMap(([, count], group) => Array<number>(Math.round(count * scale)).fill(group))
   return `<div class="sf-dial">
     <svg viewBox="0 0 400 400" aria-hidden="true">
-      ${ticks.map((group, i) => `<path class="sf-tone-${group}" d="M200 12v43" stroke-width="${total > 50 ? 8 : 15}" transform="rotate(${i * 360 / total} 200 200)"/>`).join('')}
+      ${ticks.map((group, i) => `<path class="sf-tone-${group}" d="M200 12v43" stroke-width="${ticks.length > 50 ? 8 : 15}" transform="rotate(${i * 360 / ticks.length} 200 200)"/>`).join('')}
     </svg>
     <div><strong>${Math.round(100 * main / total)}<small>%</small></strong><span>${insight.metric}</span></div>
   </div>`
