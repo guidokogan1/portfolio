@@ -177,7 +177,7 @@ html:has(.bf-viewer[open]) { overflow: hidden }
 .bf-notes li { display: grid; grid-template-columns: 30px 1fr; gap: 14px; align-items: start; color: var(--night); font-size: clamp(16px, 1.2vw, 19px); line-height: 1.45; text-wrap: pretty; counter-increment: bf-note }
 .bf-notes li::before { content: counter(bf-note); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: white; background: var(--cobalt); font-size: 14px; font-weight: 600 }
 .bf-instead { margin-top: 22px; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.45; color: var(--muted); max-width: 46ch; text-wrap: pretty }
-.bf-instead b { color: var(--night); font-weight: 600; margin-right: .35em }
+.bf-instead b { color: var(--night); font-weight: 600 }
 .bf-live { padding: clamp(24px, 3vw, 48px); border: 1px solid #fff; border-radius: 22px; background: #fffffff5; box-shadow: var(--bf-shadow); grid-column: 1; grid-row: 1 }
 .bf-live-tabs { display: flex; flex-wrap: wrap; gap: 8px }
 .bf-live-tabs button { padding: 8px 14px; border-radius: 99px; border: 1px solid #d3ddec; font-size: 15px; color: var(--muted) }

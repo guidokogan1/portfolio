@@ -339,7 +339,7 @@
 .sf-notes li::before, .sf-pin { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: white; background: var(--cobalt); font-size: 14px; font-weight: 600; font-style: normal }
 .sf-notes li::before { content: counter(sf-note) }
 .sf-instead { margin-top: 20px; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.45; color: var(--soft); text-wrap: pretty }
-.sf-instead b { color: var(--night); font-weight: 600; margin-right: .35em }
+.sf-instead b { color: var(--night); font-weight: 600 }
 .sf-result { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--divider); font-size: clamp(16px, 1.2vw, 18px); color: var(--soft); text-wrap: pretty }
 .sf-result b { display: block; font-size: clamp(44px, 4vw, 64px); font-weight: 500; letter-spacing: -.04em; line-height: 1; color: var(--cobalt); margin-bottom: 8px }
 .sf-pinned { position: relative; display: block }

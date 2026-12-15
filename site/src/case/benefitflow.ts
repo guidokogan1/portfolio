@@ -3,9 +3,9 @@ import { agentScreen, feedScreen, sidebarScreen } from './benefitflow-screens'
 import './benefitflow.css'
 
 const shipped = [
-  ['Jun 2026', 'The Agent’s welcome'],
-  ['Dec 2026', 'The sidebar and ⌘K search'],
-  ['Dec 2026', 'The Opportunity Feed'],
+  ['Jun 2026', 'The Agent’s welcome goes live'],
+  ['Dec 2026', 'The sidebar and ⌘K search go live'],
+  ['Dec 2026', 'The Opportunity Feed goes live'],
 ]
 
 const feedNotes = [
