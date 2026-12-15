@@ -29,10 +29,9 @@
 #team, #analytics { scroll-margin-top: 96px }
 
 .sf-wrap h2 {
-  font-size: clamp(32px, 3.3vw, 50px);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
+  font-size: clamp(48px, 5.4vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.045em;
 }
 
 .sf-wrap h2 + p {
@@ -49,7 +48,8 @@
   padding: 4px;
   border-radius: 32px;
   border: 1px solid var(--divider);
-  background: #fff;
+  background: #fff5;
+  backdrop-filter: blur(18px);
 }
 
 .sf-options button {
@@ -77,25 +77,68 @@
 }
 
 .sf-team { align-items: start }
+.sf-team h2 { font-size: clamp(60px, 7.5vw, 114px) }
 .sf-team em { color: var(--cobalt) }
 .sf-team .sf-options { margin-top: 32px }
 .sf-bars, .sf-insight ul { list-style: none }
 .sf-flow ol { list-style: none }
-.sf-count { font-size: 14px; color: var(--muted); padding-bottom: 14px }
-.sf-flow li { padding: 18px 0; border-top: 1px solid var(--rule) }
+.sf-flow li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 20px;
+  position: relative;
+  padding-bottom: 30px;
+}
+
+.sf-flow li::before {
+  content: '';
+  position: absolute;
+  top: 44px;
+  bottom: 0;
+  left: 22px;
+  width: 1px;
+  background: #3d7fe050;
+}
+
+.sf-flow [data-view] li:last-child::before { display: none }
+.sf-flow svg {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 1px solid #fff;
+  background: #ffffffa8;
+  box-shadow: 0 8px 24px #0a13300c;
+  border-radius: 15px;
+  fill: none;
+  stroke: var(--cobalt);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.sf-flow > ol svg {
+  background: var(--brand-gradient);
+  border-color: transparent;
+  stroke: white;
+}
+
 .sf-flow h3 {
   display: inline;
   margin-right: 10px;
-  font-size: 21px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-size: 23px;
+  font-weight: 550;
+  letter-spacing: -0.025em;
 }
 
-.sf-flow span { font-size: 14px; color: var(--muted); white-space: nowrap }
+.sf-flow span { font-size: 14px; color: var(--cobalt); white-space: nowrap }
 .sf-flow p { margin-top: 6px; font-size: 16px; line-height: 1.5; color: var(--muted) }
-.sf-change { padding-top: 22px; border-top: 1px solid var(--ink) }
-.sf-change h3 { display: block; font-size: 15px; font-weight: 600; letter-spacing: 0 }
-.sf-flow .sf-change p { color: var(--ink) }
+.sf-flow .sf-aside {
+  margin: 0 0 0 64px;
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+  color: var(--ink);
+  font-weight: 500;
+}
 
 .sf-video { margin-block: 14vh; align-items: center }
 .sf-video h2 { font-size: clamp(44px, 4.4vw, 68px) }
@@ -130,13 +173,13 @@
   height: 100%;
 }
 
-.sf-remy i::before { background: var(--sky) }
+.sf-remy i::before { background: var(--brand-gradient) }
 .sf-remy b { color: var(--cobalt) }
 .sf-night {
   margin: 0 1.2vw;
   border-radius: 28px;
   color: white;
-  background: var(--night);
+  background: radial-gradient(ellipse at 78% 48%, #204998 0%, transparent 52%), var(--night);
 }
 
 .sf-night .sf-wrap {
@@ -157,7 +200,7 @@
   min-height: min(34vw, 500px);
 }
 
-.sf-insight h2 { font-size: clamp(36px, 3.8vw, 58px) }
+.sf-insight h2 { font-size: clamp(48px, 5.2vw, 76px) }
 .sf-insight h2 + p { color: #e0e9fe; font-size: clamp(17px, 1.35vw, 20px) }
 .sf-insight ul { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-bottom: 16px }
 .sf-insight li { display: flex; align-items: center; gap: 8px; font-size: 15px }
@@ -246,7 +289,7 @@
   .sf-trends { margin-block: 7vh 10vh }
   .sf-insight { display: flex; flex-direction: column; gap: 26px; margin-top: 32px }
   .sf-dial { width: min(76vw, 330px) }
-  .sf-insight h2 { font-size: clamp(32px, 8vw, 44px) }
+  .sf-insight h2 { font-size: clamp(38px, 8vw, 58px) }
   .sf-wrap h2 + p { margin-top: 16px }
   .sf-night { margin-inline: 8px }
   .sf-night .sf-wrap { padding-block: 36px }
@@ -255,7 +298,11 @@
 
 @media (max-width: 520px) {
   .sf-wrap { padding-inline: 20px }
-  .sf-flow h3 { font-size: 19px }
+  .sf-flow li { gap: 12px; grid-template-columns: 36px 1fr }
+  .sf-flow svg { width: 36px; height: 36px; padding: 7px; border-radius: 12px }
+  .sf-flow li::before { top: 36px; left: 18px }
+  .sf-flow h3 { font-size: 21px }
+  .sf-flow .sf-aside { margin-left: 48px }
   .sf-track { font-size: 14px; gap: 8px; grid-template-columns: 9em 1fr 32px }
   .sf-options button { font-size: 13px; padding-inline: 11px; min-height: 36px }
   .sf-insight ul { gap: 10px 14px }
@@ -276,26 +323,28 @@
 .sf-growth ol { list-style: none; border-left: 1px solid var(--divider) }
 .sf-growth li { position: relative; padding: 0 0 34px 34px }
 .sf-growth li:last-child { padding-bottom: 0 }
+.sf-growth li::before { content: ''; position: absolute; left: -6px; top: 9px; width: 11px; height: 11px; border-radius: 50%; background: var(--cobalt); box-shadow: 0 0 0 5px #3d7fe022 }
 .sf-growth b { display: block; font-size: 15px; font-weight: 600; color: var(--cobalt); letter-spacing: .01em }
 .sf-growth li p { margin-top: 6px; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.4; color: var(--night); text-wrap: pretty }
 
 .sf-decision { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: min(6vw, 96px); align-items: center }
 .sf-decision.sf-flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) }
 .sf-decision.sf-flip .sf-decision-media { order: 2 }
+.sf-decision h2 { font-size: clamp(44px, 4.6vw, 72px) }
 .sf-decision h2 em { display: block }
 .sf-decision-copy > p:first-of-type { margin-top: 24px; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.47; color: var(--soft); text-wrap: pretty }
 .sf-notes { margin-top: 24px; display: grid; gap: 12px; list-style: none; counter-reset: sf-note }
 .sf-decision.sf-flip .sf-notes { counter-reset: sf-note 0 }
-.sf-notes li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.45; color: var(--night); counter-increment: sf-note; text-wrap: pretty }
-.sf-pin { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: white; background: var(--cobalt); font-size: 14px; font-weight: 600; font-style: normal }
-.sf-notes li::before { content: counter(sf-note); color: var(--cobalt); font-weight: 600; font-variant-numeric: tabular-nums }
+.sf-notes li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.45; color: var(--night); counter-increment: sf-note; text-wrap: pretty }
+.sf-notes li::before, .sf-pin { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: white; background: var(--cobalt); font-size: 14px; font-weight: 600; font-style: normal }
+.sf-notes li::before { content: counter(sf-note) }
 .sf-instead { margin-top: 20px; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.45; color: var(--soft); text-wrap: pretty }
 .sf-instead b { color: var(--night); font-weight: 600 }
 .sf-result { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--divider); font-size: clamp(16px, 1.2vw, 18px); color: var(--soft); text-wrap: pretty }
 .sf-result b { display: block; font-size: clamp(44px, 4vw, 64px); font-weight: 500; letter-spacing: -.04em; line-height: 1; color: var(--cobalt); margin-bottom: 8px }
 .sf-pinned { position: relative; display: block }
 .sf-pinned > img { display: block; width: 100%; height: auto }
-.sf-pin { position: absolute; translate: -50% -50%; box-shadow: 0 0 0 2px #fff }
+.sf-pin { position: absolute; translate: -50% -50%; box-shadow: 0 0 0 6px #1f4fd140, 0 8px 18px #0a133040 }
 .sf-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .36fr); gap: clamp(18px, 2.4vw, 36px); align-items: end }
 .sf-pair .cs-shot.is-phone { width: 100% }
 .sf-pair .handset { padding: 6px; border-radius: 30px }

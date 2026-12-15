@@ -33,12 +33,23 @@ const workflows = [
   },
 ]
 
-const coordinator = ['Lumière', 'Coordinator', 'Sofi asks Lumière in chat. He picks the agents for the job and passes their replies back in their own words.']
-
-const agentCount = (steps: string[][]) => new Set(steps.flatMap(([name]) => name.split(' & '))).size + 1
+// Small role marks for the process diagram.
+const marks: Record<string, string> = {
+  Coordinator: 'M4 5h6v6H4zM14 3h6v6h-6zM14 15h6v6h-6zM10 8h2v10h2M12 8V6h2',
+  Script: 'M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4M4 5h6M4 9h3',
+  Edit: 'M5 8v8M9 4v16M13 9v6M17 6v12M21 10v4',
+  Review: 'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0',
+  Inquiry: 'M3 14l3-10h12l3 10v6H3zM3 14h5l2 3h4l2-3h5',
+  Quote: 'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4',
+  'Client portal': 'M3 4h18v16H3zM3 9h18M9 9v11',
+  News: 'M3 4h14v16H5q-2 0-2-2zM17 20h2q2 0 2-2V8M7 8h6M7 12h6M7 16h4',
+  'Park experts': 'M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M16 8l-2 6-6 2 2-6z',
+  Website: 'M2 5q6-2 10 1 4-3 10-1v15q-6-2-10 1-4-3-10-1zM12 6v15',
+}
 
 function step([name, role, action]: string[]) {
-  return `<li><h3>${name}</h3><span>${role}</span><p>${action}</p></li>`
+  return `<li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${marks[role]}"/></svg>
+    <div><h3>${name}</h3><span>${role}</span><p>${action}</p></div></li>`
 }
 
 // Each control group switches only the views in its own section.
@@ -53,16 +64,17 @@ const inactive = (i: number) => i ? 'hidden' : ''
 function team() {
   return `<section id="team" class="sf-team sf-wrap" data-sf-switch aria-labelledby="team-title">
     <div>
-      <h2 id="team-title">Sofi works with a team of ten AI agents in one chat.</h2>
-      <p>Sofi chose the roles. I built her team in Claude Code and named the agents after Disney and Pixar characters. Each has a voice and a clear limit on what it can do alone. Pick a job to see which agents handle it.</p>
+      <h2 id="team-title">One chat.<br><em>Ten agents.</em></h2>
+      <p>Sofi chose the roles. I built her team in Claude Code and named the agents after Disney and Pixar characters. Each has a voice and a clear limit on what it can do alone.</p>
       ${switcher('Explore how the team works', workflows)}
     </div>
-    <div class="sf-flow" aria-live="polite">
-      ${workflows.map(({ label, steps, detail }, i) => `<div data-view ${inactive(i)}>
-        <p class="sf-count">${agentCount(steps)} of the ten agents handle ${label.toLowerCase()}</p>
-        <ol>${[coordinator, ...steps].map(step).join('')}</ol>
-        <div class="sf-change"><h3>What I changed</h3><p>${detail}</p></div>
-      </div>`).join('')}
+    <div class="sf-flow">
+      <ol>${step(['Lumière', 'Coordinator', 'Sofi asks Lumière in chat. He picks the agents for the job and passes their replies back in their own words.'])}</ol>
+      <div aria-live="polite">
+        ${workflows.map(({ steps, detail }, i) => `<div data-view ${inactive(i)}>
+          <ol>${steps.map(step).join('')}</ol><p class="sf-aside">${detail}</p>
+        </div>`).join('')}
+      </div>
     </div>
   </section>`
 }
@@ -117,7 +129,7 @@ function analytics() {
     <div class="sf-wrap">
       <div class="sf-caption">
         ${switcher('Quote analytics', insights)}
-        <p class="sf-meta">Google Analytics, Nov 13 to Dec 10, 2026</p>
+        <p class="sf-meta">Google Analytics · Nov 13 – Dec 10, 2026</p>
       </div>
       <div aria-live="polite">
         ${insights.map((insight, i) => `<div data-view class="sf-insight" ${inactive(i)}>
@@ -144,7 +156,7 @@ const growth = [
 function timeline() {
   return `<section class="sf-wrap sf-growth" aria-labelledby="growth-title">
     <div>
-      <h2 id="growth-title">From the first families to 199 pages of guides</h2>
+      <h2 id="growth-title">Built piece <em>by piece.</em></h2>
       <p>Sofi was answering the same questions in videos, guides and one quote at a time. Each piece I added took one of those questions off her plate.</p>
     </div>
     <ol>${growth.map(([date, text]) => `<li><b>${date}</b><p>${text}</p></li>`).join('')}</ol>
@@ -160,10 +172,11 @@ function pinned(figure: string, pins: Pin[], first = 1) {
 
 function decisions(figure: (shot: Shot) => string) {
   return `<section class="sf-wrap sf-decision" aria-labelledby="guides-title">
-    <div class="sf-decision-media">${figure({ src: 'work/sofi-guides.jpg', caption: 'A guide for every month of the year', kind: 'screen' })}</div>
+    <div class="sf-decision-media">${pinned(figure({ src: 'work/sofi-guides.jpg', caption: 'A guide for every month of the year', kind: 'screen' }), [{ x: 2.6, y: 27 }])}</div>
     <div class="sf-decision-copy">
-      <h2 id="guides-title">Guides that answer what families keep asking</h2>
-      <p>Families kept asking when to go, what it costs and what is worth it. I turned Sofi’s answers into guides by month and by park, written in her voice. Each month says what to expect: weather, crowds, events and prices.</p>
+      <h2 id="guides-title">Answer once, <em>for everyone.</em></h2>
+      <p>Families kept asking when to go, what it costs and what is worth it. I turned Sofi’s answers into guides by month and by park, written in her voice.</p>
+      <ol class="sf-notes"><li>Each month says what to expect: weather, crowds, events and prices.</li></ol>
       <p class="sf-instead"><b>Instead of</b> answering the same question again in every message.</p>
       <p class="sf-result"><b>199</b> pages, and up to 75,100 Google search impressions in 28 days.</p>
     </div>
@@ -174,7 +187,7 @@ function decisions(figure: (shot: Shot) => string) {
       ${pinned(figure({ src: 'work/sofi-quote-phone.jpg', caption: 'Disney, already picked', kind: 'phone' }), [{ x: 96, y: 74 }], 2)}
     </div>
     <div class="sf-decision-copy">
-      <h2 id="quote-title">A quote request that starts from the guide</h2>
+      <h2 id="quote-title">From the guide <em>to the quote.</em></h2>
       <p>A family reading about Disney can ask for a price right there. The form opens with Orlando and Disney already picked, and asks about the trip before it asks for a phone number.</p>
       <ol class="sf-notes"><li>The button names the park the family was reading about.</li><li>The park is already chosen, so the first step is one tap.</li></ol>
       <p class="sf-instead"><b>Instead of</b> a blank form that started with contact details.</p>
@@ -185,8 +198,8 @@ function decisions(figure: (shot: Shot) => string) {
 
 function next() {
   return `<section class="sf-wrap sf-next" aria-labelledby="sf-next-title">
-    <h2 id="sf-next-title">The next version of the portal is in design</h2>
-    <p>Sofi will manage every family’s trip, payments and documents in one place.</p>
+    <h2 id="sf-next-title">What’s next.</h2>
+    <p>A second version of the portal, where Sofi manages every family’s trip, payments and documents in one place. It is in design now.</p>
   </section>`
 }
 
