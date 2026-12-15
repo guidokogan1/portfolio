@@ -77,7 +77,8 @@
 }
 
 .sf-team { align-items: start }
-.sf-team h2 { font-size: clamp(60px, 7.5vw, 114px) }
+.sf-team h2 { font-size: clamp(44px, 5.4vw, 84px); white-space: nowrap }
+.sf-count { margin: 0 0 20px 64px; color: var(--muted); font-size: 15px }
 .sf-team em { color: var(--cobalt) }
 .sf-team .sf-options { margin-top: 32px }
 .sf-bars, .sf-insight ul { list-style: none }

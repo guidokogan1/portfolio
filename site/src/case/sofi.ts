@@ -61,18 +61,20 @@ function switcher(title: string, items: readonly { label: string }[]) {
 
 const inactive = (i: number) => i ? 'hidden' : ''
 
+const coordinator = ['Lumière', 'Coordinator', 'Sofi asks Lumière in chat. He picks the agents for the job and passes their replies back in their own words.']
+
 function team() {
   return `<section id="team" class="sf-team sf-wrap" data-sf-switch aria-labelledby="team-title">
     <div>
       <h2 id="team-title">One chat.<br><em>Ten agents.</em></h2>
-      <p>Sofi chose the roles. I built her team in Claude Code and named the agents after Disney and Pixar characters. Each has a voice and a clear limit on what it can do alone.</p>
+      <p>Sofi chose the roles. I built her team in Claude Code and named the agents after Disney and Pixar characters. Each has a voice and a clear limit on what it can do alone. Pick a job to see who works on it.</p>
       ${switcher('Explore how the team works', workflows)}
     </div>
     <div class="sf-flow">
-      <ol>${step(['Lumière', 'Coordinator', 'Sofi asks Lumière in chat. He picks the agents for the job and passes their replies back in their own words.'])}</ol>
       <div aria-live="polite">
-        ${workflows.map(({ steps, detail }, i) => `<div data-view ${inactive(i)}>
-          <ol>${steps.map(step).join('')}</ol><p class="sf-aside">${detail}</p>
+        ${workflows.map(({ label, steps, detail }, i) => `<div data-view ${inactive(i)}>
+          <p class="sf-count">${steps.length + 1} of the ten work on ${label.toLowerCase()}</p>
+          <ol>${step(coordinator)}${steps.map(step).join('')}</ol><p class="sf-aside">${detail}</p>
         </div>`).join('')}
       </div>
     </div>
