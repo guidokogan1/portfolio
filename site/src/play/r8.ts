@@ -1,6 +1,7 @@
-import '@fontsource/ibm-plex-sans/400.css'
-import '@fontsource/ibm-plex-sans/500.css'
-import '@fontsource/ibm-plex-sans/600.css'
+import '@fontsource-variable/inter-tight'
+import '@fontsource/instrument-serif/400.css'
+import '@fontsource/instrument-serif/400-italic.css'
+import '@fontsource/jetbrains-mono/500.css'
 import './play.css'
 import './r7.css'
 import './r8.css'
@@ -8,7 +9,7 @@ import * as THREE from 'three'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { symbols } from './symbols'
-import type { Shape } from './materials'
+import { heroBackdrop, type Shape } from './materials'
 import { runWhileVisible, smoothScroll } from './common'
 import { email, linkedin } from '../cv/resume'
 import { buildCode, day, moves, projects, review, sofiCode, story } from './content8'
@@ -18,7 +19,7 @@ import figmaIcon from './icons/figma.svg?raw'
 import githubIcon from './icons/github.svg?raw'
 import vercelIcon from './icons/vercel.svg?raw'
 
-export type Section = 'statement' | 'zoom' | 'system' | 'story' | 'transform' | 'index' | 'stack' | 'rail' | 'day' | 'screen' | 'moves' | 'contact'
+export type Section = 'statement' | 'zoom' | 'story' | 'transform' | 'index' | 'stack' | 'rail' | 'day' | 'screen' | 'moves' | 'contact'
 
 type Hero = { lines: [string, string]; sub: string }
 
@@ -31,8 +32,6 @@ const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;
 
 type Placement = { fraction: number; x: number; y: number }
 
-const letterFont = '"IBM Plex Sans"'
-
 const heroPlacement: Placement = mobile ? { fraction: 1.12, x: 0, y: 0.17 } : { fraction: 0.52, x: 0.17, y: 0.07 }
 
 function lettersHomes(viewWidth: number, viewHeight: number, step: number, placement = heroPlacement) {
@@ -42,7 +41,7 @@ function lettersHomes(viewWidth: number, viewHeight: number, step: number, place
   sample.width = width
   sample.height = height
   const context = sample.getContext('2d')!
-  context.font = `600 250px ${letterFont}, sans-serif`
+  context.font = '700 250px "Inter Tight Variable", sans-serif'
   context.textBaseline = 'middle'
   const gWidth = context.measureText('G').width
   const gap = 14
@@ -79,7 +78,7 @@ function loopOrder(seconds: number) {
 type Engine = { step: (time: number) => void; rescatter: () => void; state: { order: number } }
 
 async function engine(canvas: HTMLCanvasElement, shapes: Shape[], homes: THREE.Vector3[], cameraZ: number): Promise<Engine> {
-  const background = '#e2e5e9'
+  const background = heroBackdrop()
   if (mobile) {
     const { createSwarm } = await import('./swarm')
     const pieces = shapes.map((shape) => {
@@ -95,7 +94,6 @@ async function engine(canvas: HTMLCanvasElement, shapes: Shape[], homes: THREE.V
 async function hero(section: HTMLElement, copy: Hero) {
   section.innerHTML = `<canvas class="scene"></canvas><div class="hero-copy"><h1><span class="line"><span>${copy.lines[0]}</span></span><span class="line"><span>${copy.lines[1]}</span></span></h1><p class="hold"><b></b>${mobile ? 'Touch and hold to sign' : copy.sub}</p></div>`
   await document.fonts.ready
-  await document.fonts.load(`600 250px ${letterFont}`)
   const canvas = section.querySelector<HTMLCanvasElement>('.scene')!
   const dark = await symbols({}, ['#0b0c10'])
   const blue = await symbols({}, ['#3d7fe0'])
@@ -155,9 +153,9 @@ function statementSection(text: string) {
 }
 
 function zoomSection() {
-  const words = ['Products', 'Websites', 'Design systems']
+  const words = ['Products', 'Websites', 'Design systems', '<em>All of it.</em>']
   const layers = words.map((word) => `<span class="zoom-word">${word}</span>`).join('')
-  return `<div class="zoom-pin" aria-label="Products, websites and design systems">${layers}</div>`
+  return `<div class="zoom-pin" aria-label="Products, websites, design systems. All of it.">${layers}</div>`
 }
 
 function storySection() {
@@ -208,28 +206,16 @@ function stackSection() {
   return `${heading('Selected <em>work.</em>', 'Products I designed, and the ones I also built and shipped.')}<div class="stack-list">${panels}</div>`
 }
 
-function builtList() {
-  const titles = projects.filter((project) => project.built).map((project) => project.title)
-  return titles.length > 1 ? `${titles.slice(0, -1).join(', ')} and ${titles.at(-1)}` : titles.join('')
-}
-
 function railSection() {
   const panels = projects
     .map(
       (project) => `<a class="rail-panel" href="case.html?p=${project.slug}">
         <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>${project.url ?? project.title.toLowerCase().replace(/\s/g, '') + '.com'}</span></div><img src="${project.image}" alt="${project.title}" loading="lazy" /></div>
-        <div class="rail-caption"><h3>${project.title}</h3><p>${project.role}</p><p>${project.year}</p><span class="rail-more">See the work</span></div>
+        <div class="rail-caption"><h3>${project.title}</h3>${tag(project)}<p>${project.role} · ${project.year}</p><span class="rail-more">See the work <b>→</b></span></div>
       </a>`,
     )
     .join('')
-  return `<div class="rail-pin"><div class="rail-track"><div class="rail-head"><h2><span class="line"><span>Work</span></span></h2><p>Mostly for US startups. ${builtList()} I also built and shipped.</p></div>${panels}</div></div>`
-}
-
-function systemSection() {
-  return `<figure class="system-shot">
-    <img src="work/benefitflow-6.jpg" alt="BenefitFlow design system page with buttons, fields, tags, navigation and colors" loading="lazy" />
-    <figcaption>The BenefitFlow design system I own, with the same components I prototype with and ship alongside our engineers.</figcaption>
-  </figure>`
+  return `<div class="rail-pin"><div class="rail-track"><div class="rail-head"><h2><span class="line"><span>Selected</span></span><span class="line"><span><em>work.</em></span></span></h2><p>Mostly for US startups. The ones marked in blue I also built and shipped.</p></div>${panels}</div></div>`
 }
 
 function toolChips(tools: string[]) {
@@ -285,7 +271,7 @@ function movesSection() {
 }
 
 function contactSection() {
-  return `<div class="contact"><h2><span class="line"><span>Let's make something</span></span><span class="line"><span>feel right.</span></span></h2><a class="pill light big" href="mailto:${email}">${email}</a><nav class="contact-links">${linkedin ? `<a href="${linkedin}" target="_blank" rel="noopener">LinkedIn</a>` : ''}<a href="cv.html">Résumé</a></nav><p>I designed and built this site too.</p></div>`
+  return `<div class="contact"><h2><span class="line"><span>Let's make something</span></span><span class="line"><span><em>feel right.</em></span></span></h2><a class="pill light big" href="mailto:${email}">${email} <i>•</i></a><nav class="contact-links">${linkedin ? `<a href="${linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>` : ''}<a href="cv.html">Résumé ↗</a></nav><p>Guido Kogan · This site too, designed and built by me.</p></div>`
 }
 
 function indexAccordion(list: HTMLElement) {
@@ -427,7 +413,7 @@ function interactions() {
   }
 }
 
-const anchorsBySection: Partial<Record<Section, string>> = { statement: 'process', index: 'work', stack: 'work', rail: 'work', day: 'process', screen: 'process', moves: 'process', contact: 'contact' }
+const anchorsBySection: Partial<Record<Section, string>> = { index: 'work', stack: 'work', rail: 'work', day: 'process', screen: 'process', moves: 'process', contact: 'contact' }
 
 function mobileChrome() {
   const tabs = [
@@ -475,10 +461,14 @@ export async function page(heroCopy: Hero, order: Section[], statement = '') {
   if (!mobile) smoothScroll()
   ScrollTrigger.config({ ignoreMobileResize: true })
   const main = document.querySelector('main')!
+  const aura = document.createElement('div')
+  aura.className = 'aura'
+  aura.setAttribute('aria-hidden', 'true')
+  aura.innerHTML = '<i></i><i></i><i></i>'
+  document.body.prepend(aura)
   const builders: Record<Section, () => string> = {
     statement: () => statementSection(statement),
     zoom: zoomSection,
-    system: systemSection,
     story: storySection,
     transform: transformSection,
     index: indexSection,
