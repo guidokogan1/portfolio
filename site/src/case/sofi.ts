@@ -11,7 +11,6 @@ const workflows = [
       ['Remy', 'Edit', 'Takes Sofi’s footage, cuts the pauses and times captions, titles and sound effects to her voice. Sofi checks the Spanish before the final render.'],
       ['Anton Ego', 'Review', 'Compares what Sofi says with what’s on screen, second by second. He gives separate notes for TikTok and Instagram. Sofi picks the edits Remy makes.'],
     ],
-    detail: 'In a test cut, Sofi said “here are the prices” over eight seconds of street footage. I added a check for anything she promises to show that never appears.',
   },
   {
     label: 'A trip',
@@ -20,7 +19,6 @@ const workflows = [
       ['Roz', 'Quote', 'Turns the options and prices Sofi supplies into a branded PDF. Only Sofi can set or change a price.'],
       ['Garraza', 'Client portal', 'Handles updates to the family’s trip in the portal, where they can check their plans before they leave.'],
     ],
-    detail: 'A quote used to mean rebuilding a layout in Canva. Now Sofi can describe the options in chat and get the PDF back in the same thread.',
   },
   {
     label: 'A guide',
@@ -29,7 +27,6 @@ const workflows = [
       ['Abuela Tala & Burro', 'Park experts', 'Tala covers Disney and Burro covers Universal. They include dates and sources, and send Sofi the links when they can’t confirm an answer.'],
       ['Bruno', 'Website', 'Updates the guide in Sofi’s voice. He needs a second source for news and her approval of the wording before publishing.'],
     ],
-    detail: 'On day one, two articles went live before Sofi saw the copy. I split “please update this” and “yes, publish it” into two separate decisions.',
   },
 ]
 
@@ -72,9 +69,8 @@ function team() {
     </div>
     <div class="sf-flow">
       <div aria-live="polite">
-        ${workflows.map(({ label, steps, detail }, i) => `<div data-view ${inactive(i)}>
-          <p class="sf-count">${steps.length + 1} of the ten work on ${label.toLowerCase()}</p>
-          <ol>${step(coordinator)}${steps.map(step).join('')}</ol><p class="sf-aside">${detail}</p>
+        ${workflows.map(({ steps }, i) => `<div data-view ${inactive(i)}>
+          <ol>${step(coordinator)}${steps.map(step).join('')}</ol>
         </div>`).join('')}
       </div>
     </div>

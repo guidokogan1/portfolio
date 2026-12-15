@@ -76,9 +76,8 @@
   gap: 7vw;
 }
 
-.sf-team { align-items: start }
+.sf-team { align-items: start; padding-bottom: clamp(96px, 12vw, 180px) }
 .sf-team h2 { font-size: clamp(44px, 5.4vw, 84px); white-space: nowrap }
-.sf-count { margin: 0 0 20px 64px; color: var(--muted); font-size: 15px }
 .sf-team em { color: var(--cobalt) }
 .sf-team .sf-options { margin-top: 32px }
 .sf-bars, .sf-insight ul { list-style: none }
@@ -133,13 +132,6 @@
 
 .sf-flow span { font-size: 14px; color: var(--cobalt); white-space: nowrap }
 .sf-flow p { margin-top: 6px; font-size: 16px; line-height: 1.5; color: var(--muted) }
-.sf-flow .sf-aside {
-  margin: 0 0 0 64px;
-  border-top: 1px solid var(--rule);
-  padding-top: 20px;
-  color: var(--ink);
-  font-weight: 500;
-}
 
 .sf-video { margin-block: 14vh; align-items: center }
 .sf-video h2 { font-size: clamp(44px, 4.4vw, 68px) }
@@ -303,8 +295,7 @@
   .sf-flow svg { width: 36px; height: 36px; padding: 7px; border-radius: 12px }
   .sf-flow li::before { top: 36px; left: 18px }
   .sf-flow h3 { font-size: 21px }
-  .sf-flow .sf-aside { margin-left: 48px }
-  .sf-track { font-size: 14px; gap: 8px; grid-template-columns: 9em 1fr 32px }
+    .sf-track { font-size: 14px; gap: 8px; grid-template-columns: 9em 1fr 32px }
   .sf-options button { font-size: 13px; padding-inline: 11px; min-height: 36px }
   .sf-insight ul { gap: 10px 14px }
   .sf-meta { font-size: 13px }
