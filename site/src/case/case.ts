@@ -92,7 +92,7 @@ document.querySelector('main')!.innerHTML = `
     <span class="case-next-meta">${next.role} · ${next.year}</span>
     <span class="case-next-shot"><img src="${next.image}" alt="" loading="lazy" /></span>
   </a>
-  <footer class="case-foot">Guido Kogan · <a href="mailto:${email}">${email}</a> · <a href="cv.html">Résumé</a></footer>`
+  <footer class="case-foot">Guido Kogan · <a href="mailto:${email}">${email}</a></footer>`
 
 if (isSofi) bindSofiStory()
 if (isBenefitFlow) bindBenefitFlow()
