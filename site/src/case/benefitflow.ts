@@ -79,7 +79,10 @@ function enlargeable(label: string, content: string) {
 export function benefitFlowStory(story: Case) {
   return `<div class="bf-case">
     <header class="bf-head bf-inner bf-split">
-      <h1>BenefitFlow</h1>
+      <div>
+        <p class="case-meta"><span>Senior Product Designer</span><span>2025 – now</span></p>
+        <h1>BenefitFlow</h1>
+      </div>
       <p class="bf-copy">${story.intro}</p>
     </header>
     <ul class="bf-shipped bf-inner" aria-label="Shipped to customers">
@@ -89,9 +92,9 @@ export function benefitFlowStory(story: Case) {
     <section class="bf-inner" id="feed" aria-labelledby="feed-title">
       <div class="bf-cover">${enlargeable('Opportunity Feed', feedScreen())}</div>
       <div class="bf-caption bf-split">
-        <div><h2 id="feed-title">${story.problem}</h2><small>${story.note}</small></div>
+        <div><h2 id="feed-title">The <em>feed.</em></h2><small>${story.note}</small></div>
         <div>
-          <p class="bf-copy">${story.did[0]}</p>
+          <p class="bf-copy">${story.problem} ${story.did[0]}</p>
           <ol class="bf-notes">${feedNotes.map(note => `<li>${note}</li>`).join('')}</ol>
           <p class="bf-instead"><b>Instead of</b> one blended score that hid why an account ranked high.</p>
         </div>
@@ -101,12 +104,12 @@ export function benefitFlowStory(story: Case) {
     <section class="bf-studies bf-inner" aria-label="Navigation and AI design">
       <article>
         <div class="bf-detail" aria-hidden="true">${sidebarScreen()}</div>
-        <h2>Find anything without leaving the page</h2><p class="bf-copy">${story.did[1]}</p>
+        <h2>The sidebar.</h2><p class="bf-copy">${story.did[1]}</p>
         <p class="bf-instead"><b>Instead of</b> a top bar and a separate search page that took brokers out of what they were doing.</p>
       </article>
       <article>
         <div class="bf-detail" aria-hidden="true">${agentScreen()}</div>
-        <h2>The Agent opens with tasks brokers already know</h2><p class="bf-copy">${story.did[2]}</p>
+        <h2>The Agent.</h2><p class="bf-copy">${story.did[2]}</p>
         <p class="bf-instead"><b>Instead of</b> an empty chat box that left brokers guessing what to ask.</p>
       </article>
     </section>
@@ -115,7 +118,7 @@ export function benefitFlowStory(story: Case) {
       <div class="bf-inner">
         <div class="bf-split">
           <div>
-            <h2 id="agent-title">A team of AI agents that works with me</h2>
+            <h2 id="agent-title">My own team <em>of agents.</em></h2>
             <p class="bf-copy">I built a team of AI agents to work with me. I set the direction, try the prototypes and decide what’s ready to ship.</p>
           </div>
           <div class="bf-roles">
@@ -125,7 +128,7 @@ export function benefitFlowStory(story: Case) {
           </div>
         </div>
         <div class="bf-lesson">
-          <h3>Seven critics approved a table, and I sent it back.</h3>
+          <h3>Seven critics approved a table. <em>I sent it back.</em></h3>
           <p class="bf-copy">Before design review, I run a separate set of AI critics. All seven missed how different that table looked from the rest of the product. Now they compare each new screen with one I’ve approved, side by side at the same width.</p>
         </div>
       </div>
@@ -133,7 +136,7 @@ export function benefitFlowStory(story: Case) {
 
     <section class="bf-inner bf-split bf-system" id="system" aria-labelledby="system-title">
       <div>
-        <h2 id="system-title">Prototypes built from the components we ship</h2>
+        <h2 id="system-title">The design <em>system.</em></h2>
         <p class="bf-copy">I build prototypes with the same React components we ship. Engineers can open a specific state, try the interaction and check it against the acceptance criteria I write.</p>
         <p class="bf-copy">When a customer needed to find every company that switched brokers, I added an “any change” option. I built the control once and reused it across four filters. Try it.</p>
       </div>
@@ -142,7 +145,7 @@ export function benefitFlowStory(story: Case) {
 
     <section class="bf-inner bf-split bf-handbook" id="handbook" aria-labelledby="book-title">
       <div>
-        <h2 id="book-title">A handbook for the questions that keep coming up in review</h2>
+        <h2 id="book-title">The design <em>handbook.</em></h2>
         <p class="bf-copy">I wrote a handbook for the decisions that kept coming up in review. Which component fits? What should the label say? What happens when there’s no data?</p>
         <p class="bf-copy">I turned those rules into Claude skills in the product repository. Engineers can use them while they code. When we settle a new pattern, I update the examples alongside the components.</p>
       </div>
