@@ -34,14 +34,11 @@ export const cases: Record<string, Case> = {
     ],
     stats: [
       { value: '80+', label: 'families have traveled with Sofi' },
-      { value: '199', label: 'pages of guides, prices and trip planning' },
-      { value: '10', label: 'AI agents in one conversation' },
+      { value: '511', label: 'quote requests from May to November 2026' },
+      { value: '10', label: 'AI agents in one chat' },
     ],
     shots: [
       { src: 'work/sofi-1.jpg', caption: 'The home page', kind: 'screen' },
-      { src: 'work/sofi-mobile.jpg', caption: 'Trip planning on mobile', kind: 'phone' },
-      { src: 'work/sofi-s2.jpg', caption: 'Deals and news for each park', kind: 'screen' },
-      { src: 'work/sofi-s3.jpg', caption: 'Notes that answer before families ask', kind: 'screen' },
     ],
   },
   megatrade: {

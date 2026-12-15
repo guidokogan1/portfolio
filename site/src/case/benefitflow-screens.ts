@@ -44,6 +44,8 @@ const accounts = [
   ['MC', 'Merrow Creek Foods', 'Madison, WI', 'Food processing', '2,085', 'Benefits renew in 45 days', 'A', 'High', 'AN', 'RR'],
 ]
 
+const pin = (row: number, number: number) => (row ? '' : `<i class="bui-pin">${number}</i>`)
+
 export function feedScreen() {
   return `<span class="bui bui-feed">
     ${navigation('feed')}
@@ -56,10 +58,10 @@ export function feedScreen() {
       <span class="bui-tabs">Recently added &nbsp; 0 <b>All &nbsp; 4</b></span>
       <span class="bui-table">
         <span class="bui-row"><span></span>Account<span>Fit</span><span>Signal</span><span>Contacts</span><span>Actions</span></span>
-        ${accounts.map(([id, name, city, sector, count, reason, fit, signal, a, b]) => `<span class="bui-row">
-          <span></span><span class="bui-company"><strong>${id}</strong><b>${name}</b>${city} &nbsp;·&nbsp; ${sector} &nbsp;·&nbsp; ${count} employees<span>${reason}</span></span>
-          <span class="bui-fit">${fit}</span><span class="bui-signal">${signal}</span>
-          <span class="bui-faces"><b>${a}</b><b>${b}</b></span><span class="bui-action">${icon('mail')} Draft email</span>
+        ${accounts.map(([id, name, city, sector, count, reason, fit, signal, a, b], row) => `<span class="bui-row">
+          <span></span><span class="bui-company"><strong>${id}</strong><b>${name}</b>${city} &nbsp;·&nbsp; ${sector} &nbsp;·&nbsp; ${count} employees<span>${reason}${pin(row, 1)}</span></span>
+          <span class="bui-fit">${fit}${pin(row, 2)}</span><span class="bui-signal">${signal}</span>
+          <span class="bui-faces"><b>${a}</b><b>${b}</b></span><span class="bui-action">${icon('mail')} Draft email${pin(row, 3)}</span>
         </span>`).join('')}
       </span>
     </span>

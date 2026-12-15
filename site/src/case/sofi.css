@@ -316,3 +316,47 @@
   .sf-caption h3 { font-size: 18px }
   .sf-caption { gap: 8px }
 }
+
+.sf-growth, .sf-decision, .sf-next { margin-block: clamp(96px, 10vw, 168px) }
+.sf-growth { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: min(7vw, 108px); align-items: start }
+.sf-growth em, .sf-decision em { color: var(--cobalt) }
+.sf-growth ol { list-style: none; border-left: 1px solid var(--divider) }
+.sf-growth li { position: relative; padding: 0 0 34px 34px }
+.sf-growth li:last-child { padding-bottom: 0 }
+.sf-growth li::before { content: ''; position: absolute; left: -6px; top: 9px; width: 11px; height: 11px; border-radius: 50%; background: var(--cobalt); box-shadow: 0 0 0 5px #3d7fe022 }
+.sf-growth b { display: block; font-size: 15px; font-weight: 600; color: var(--cobalt); letter-spacing: .01em }
+.sf-growth li p { margin-top: 6px; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.4; color: var(--night); text-wrap: pretty }
+
+.sf-decision { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: min(6vw, 96px); align-items: center }
+.sf-decision.sf-flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) }
+.sf-decision.sf-flip .sf-decision-media { order: 2 }
+.sf-decision h2 { font-size: clamp(44px, 4.6vw, 72px) }
+.sf-decision h2 em { display: block }
+.sf-decision-copy > p:first-of-type { margin-top: 24px; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.47; color: var(--soft); text-wrap: pretty }
+.sf-notes { margin-top: 24px; display: grid; gap: 12px; list-style: none; counter-reset: sf-note }
+.sf-decision.sf-flip .sf-notes { counter-reset: sf-note 0 }
+.sf-notes li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.45; color: var(--night); counter-increment: sf-note; text-wrap: pretty }
+.sf-notes li::before, .sf-pin { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: white; background: var(--cobalt); font-size: 14px; font-weight: 600; font-style: normal }
+.sf-notes li::before { content: counter(sf-note) }
+.sf-instead { margin-top: 20px; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.45; color: var(--soft); text-wrap: pretty }
+.sf-instead b { color: var(--night); font-weight: 600; margin-right: .35em }
+.sf-result { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--divider); font-size: clamp(16px, 1.2vw, 18px); color: var(--soft); text-wrap: pretty }
+.sf-result b { display: block; font-size: clamp(44px, 4vw, 64px); font-weight: 500; letter-spacing: -.04em; line-height: 1; color: var(--cobalt); margin-bottom: 8px }
+.sf-pinned { position: relative; display: block }
+.sf-pinned > img { display: block; width: 100%; height: auto }
+.sf-pin { position: absolute; translate: -50% -50%; box-shadow: 0 0 0 6px #1f4fd140, 0 8px 18px #0a133040 }
+.sf-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .36fr); gap: clamp(18px, 2.4vw, 36px); align-items: end }
+.sf-pair .cs-shot.is-phone { width: 100% }
+.sf-pair .handset { padding: 6px; border-radius: 30px }
+.sf-pair .handset img { border-radius: 24px }
+.sf-next { max-width: 1280px; border-top: 1px solid var(--divider); padding-top: clamp(48px, 5vw, 80px) }
+.sf-next h2 { font-size: clamp(36px, 3.4vw, 54px) }
+.sf-next h2 + p { max-width: 52ch }
+
+@media (max-width: 880px) {
+  .sf-growth, .sf-decision { grid-template-columns: minmax(0, 1fr); gap: 40px }
+  .sf-decision.sf-flip { grid-template-columns: minmax(0, 1fr) }
+  .sf-decision.sf-flip .sf-decision-media { order: 0 }
+  .sf-pair { grid-template-columns: minmax(0, 1fr) minmax(0, .42fr) }
+  .sf-pin { width: 24px; height: 24px; font-size: 12px }
+}

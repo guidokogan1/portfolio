@@ -1,4 +1,5 @@
 import './sofi.css'
+import type { Shot } from './cases'
 
 // The roles and handoffs describe the playbooks as of Dec 11, 2026.
 // These are examples of the workflow, not transcripts or customer records.
@@ -78,33 +79,6 @@ function team() {
   </section>`
 }
 
-// TikTok Studio, Dec 7, 2026. Share of viewers still watching at 2 and 5 seconds.
-const videos = [
-  { name: 'Magic Kingdom', retention: [61, 47] },
-  { name: 'Monsters Unchained', retention: [27, 12] },
-  { name: 'December guide', retention: [36, 15] },
-  { name: 'Crowd calendar', retention: [36, 19] },
-]
-
-function video() {
-  const checkpoints = [{ label: '2 sec' }, { label: '5 sec' }]
-  return `<section class="sf-video sf-wrap" aria-labelledby="video-title">
-    <div>
-      <h2 id="video-title">The first two seconds.</h2>
-      <p>Remy’s first two videos opened on a title card. Two seconds in, each had just 36% of viewers left. For the next test, I changed Remy’s instructions. Open with a question and put it on screen the moment Sofi starts speaking.</p>
-    </div>
-    <div data-sf-switch>
-      <div class="sf-caption"><h3>Still watching</h3>${switcher('Watch time', checkpoints)}</div>
-      <div aria-live="polite">${checkpoints.map(({ label }, i) => `<div data-view ${inactive(i)} aria-label="Viewer retention at ${label}">
-        ${videos.map(({ name, retention }, index) => `<div class="sf-track ${index >= 2 ? 'sf-remy' : ''}">
-          <span>${name}</span><i aria-hidden="true" style="--value:${retention[i]}%"></i><b>${retention[i]}%</b>
-        </div>`).join('')}
-      </div>`).join('')}</div>
-      <p class="sf-meta">TikTok Studio · Dec 7, 2026 · Remy edited the last two videos.</p>
-    </div>
-  </section>`
-}
-
 // GA4 snapshot, 28 days ending Dec 10, 2026. form_submit users, not bookings
 // or thank-you page views. Landing page and session source are separate breakdowns.
 const submitted = 37
@@ -171,44 +145,66 @@ function analytics() {
   </section>`
 }
 
-// GA4 calendar months (Dec 4 report). GSC dates are report dates, not buckets.
-const months = ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']
-const monthlyUsers = [98, 84, 92, 82, 62, 50, 43]
-const reports = ['Nov 14', 'Nov 26', 'Dec 4', 'Dec 11']
-const search = [
-  { label: 'Clicks', values: [652, 533, 434, 313] },
-  { label: 'Impressions', values: [75100, 63800, 53500, 45000] },
+const growth = [
+  ['2024', 'Sofi starts planning trips. The first families travel with her.'],
+  ['Apr 2026', 'The site moves from Webflow to Astro, with 147 guides and a new quote form.'],
+  ['Aug 2026', 'A portal where each family can check their trip before they leave.'],
+  ['Nov 2026', 'Ten agents join her in one chat.'],
+  ['Dec 2026', '199 pages of guides and more than 80 families.'],
 ]
 
-function bars(labels: string[], values: number[]) {
-  const max = Math.max(...values)
-  return `<ol class="sf-bars">${values.map((n, i) => `<li>
-    <b>${n >= 1000 ? (n / 1000).toFixed(1) + 'k' : n}</b>
-    <i aria-hidden="true" style="--value:${n * 100 / max}%"></i>${labels[i]}
-  </li>`).join('')}</ol>`
+function timeline() {
+  return `<section class="sf-wrap sf-growth" aria-labelledby="growth-title">
+    <div>
+      <h2 id="growth-title">Built piece <em>by piece.</em></h2>
+      <p>Sofi was answering the same questions in videos, guides and one quote at a time. Each piece I added took one of those questions off her plate.</p>
+    </div>
+    <ol>${growth.map(([date, text]) => `<li><b>${date}</b><p>${text}</p></li>`).join('')}</ol>
+  </section>`
 }
 
-function trends() {
-  return `<section class="sf-wrap sf-trends" aria-label="Traffic and demand">
-    <div>
-      <div class="sf-caption"><h3>Quote requests</h3></div>
-      ${bars(months, monthlyUsers)}
-      <p class="sf-meta">Google Analytics · Users who submitted the form each month, May–November 2026.</p>
+type Pin = { x: number; y: number }
+
+function pinned(figure: string, pins: Pin[], first = 1) {
+  const marks = pins.map(({ x, y }, i) => `<i class="sf-pin" style="left:${x}%;top:${y}%" aria-hidden="true">${first + i}</i>`).join('')
+  return figure.replace(/<img [^>]*>/, (image) => `<span class="sf-pinned">${image}${marks}</span>`)
+}
+
+function decisions(figure: (shot: Shot) => string) {
+  return `<section class="sf-wrap sf-decision" aria-labelledby="guides-title">
+    <div class="sf-decision-media">${pinned(figure({ src: 'work/sofi-guides.jpg', caption: 'A guide for every month of the year', kind: 'screen' }), [{ x: 2.6, y: 27 }])}</div>
+    <div class="sf-decision-copy">
+      <h2 id="guides-title">Answer once, <em>for everyone.</em></h2>
+      <p>Families kept asking when to go, what it costs and what is worth it. I turned Sofi’s answers into guides by month and by park, written in her voice.</p>
+      <ol class="sf-notes"><li>Each month says what to expect: weather, crowds, events and prices.</li></ol>
+      <p class="sf-instead"><b>Instead of</b> answering the same question again in every message.</p>
+      <p class="sf-result"><b>199</b> pages, and up to 75,100 Google search impressions in 28 days.</p>
     </div>
-    <div data-sf-switch>
-      <div class="sf-caption"><h3>Google Search</h3>${switcher('Search metric', search)}</div>
-      <div aria-live="polite">${search.map(({ values, label }, i) => `<div data-view ${inactive(i)} aria-label="${label}">${bars(reports, values)}</div>`).join('')}</div>
-      <p class="sf-meta">Search Console · Each 2026 report covers the previous 28 days. The periods overlap.</p>
+  </section>
+  <section class="sf-wrap sf-decision sf-flip" aria-labelledby="quote-title">
+    <div class="sf-decision-media sf-pair">
+      ${pinned(figure({ src: 'work/sofi-guide-cta.jpg', caption: 'The end of a Disney guide', kind: 'screen' }), [{ x: 14, y: 64 }])}
+      ${pinned(figure({ src: 'work/sofi-quote-phone.jpg', caption: 'Disney, already picked', kind: 'phone' }), [{ x: 96, y: 74 }], 2)}
     </div>
-    <div class="sf-takeaway">
-      <h3>Do the guides bring in families?</h3>
-      <p>In the 28 days through Dec 10, organic search brought 556 visits and just two people who requested a quote. I tagged the links in each type of guide so I could follow a reader from the article to the completed form.</p>
+    <div class="sf-decision-copy">
+      <h2 id="quote-title">From the guide <em>to the quote.</em></h2>
+      <p>A family reading about Disney can ask for a price right there. The form opens with Orlando and Disney already picked, and asks about the trip before it asks for a phone number.</p>
+      <ol class="sf-notes"><li>The button names the park the family was reading about.</li><li>The park is already chosen, so the first step is one tap.</li></ol>
+      <p class="sf-instead"><b>Instead of</b> a blank form that started with contact details.</p>
+      <p class="sf-result"><b>54%</b> of people who start the form send it, Nov&nbsp;13 – Dec&nbsp;10,&nbsp;2026.</p>
     </div>
   </section>`
 }
 
-export function sofiStory() {
-  return team() + video() + analytics() + trends()
+function next() {
+  return `<section class="sf-wrap sf-next" aria-labelledby="sf-next-title">
+    <h2 id="sf-next-title">What’s next.</h2>
+    <p>A second version of the portal, where Sofi manages every family’s trip, payments and documents in one place. It is in design now.</p>
+  </section>`
+}
+
+export function sofiStory(figure: (shot: Shot) => string) {
+  return timeline() + decisions(figure) + team() + analytics() + next()
 }
 
 export function bindSofiStory() {

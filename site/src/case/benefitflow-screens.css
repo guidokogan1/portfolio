@@ -115,3 +115,25 @@
 .bui-prompts { display: flex; flex-wrap: wrap; gap: .6em; margin-top: 1.6em }
 .bui-prompts > span { padding: .74em .72em }
 .bui-agent .bui-input { margin: 1.35em; border-color: var(--primary); color: var(--secondary); padding: .8em 1em }
+
+.bui-company > span, .bui-fit, .bui-action { position: relative }
+.bui-pin {
+  position: absolute;
+  top: 50%;
+  right: -2.4em;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-style: normal;
+  font-weight: 650;
+  font-size: .92em;
+  color: white;
+  background: #1f4fd1;
+  box-shadow: 0 0 0 .35em #1f4fd133;
+}
+.bui-company > span .bui-pin { position: static; display: inline-grid; translate: none; margin-left: .7em; vertical-align: middle }
+.bui-fit .bui-pin { right: -2.3em }
+.bui-action .bui-pin { right: auto; left: -2.5em }

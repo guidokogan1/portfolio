@@ -2,17 +2,38 @@ import type { Case } from './cases'
 import { agentScreen, feedScreen, sidebarScreen } from './benefitflow-screens'
 import './benefitflow.css'
 
-const specialists = [
-  ['Iron Man', 'Components'],
-  ['Black Panther', 'Product patterns'],
-  ['Doctor Strange', 'Writing'],
-  ['Hulk', 'Layout'],
-  ['Captain Marvel', 'Type hierarchy'],
-  ['Captain America', 'Requirements and edge cases'],
-  ['Spider-Man', 'User needs'],
-  ['Thor', 'Other products'],
-  ['Quicksilver', 'Motion'],
+const shipped = [
+  ['Jun 2026', 'The Agent’s welcome'],
+  ['Dec 2026', 'The sidebar and ⌘K search'],
+  ['Dec 2026', 'The Opportunity Feed'],
 ]
+
+const feedNotes = [
+  'The reason to call sits under the company name, in plain words.',
+  'Fit and signal strength get their own columns, so a strong signal on a weaker fit still shows.',
+  'The next step is one click away: draft the email from the row.',
+]
+
+const filters = [
+  ['Carrier change', 'Any carrier change', 'A specific carrier', 'Cedarline Health'],
+  ['Broker change', 'Any broker change', 'A specific broker', 'Vantry & Hale'],
+  ['Medical carrier focus', 'Any favorite medical carrier', 'A specific medical carrier', 'Cedarline Health'],
+  ['Ancillary carrier focus', 'Any favorite ancillary carrier', 'A specific ancillary carrier', 'Ostrander Dental'],
+]
+
+function liveControl() {
+  return `<div class="bf-live" data-bf-live>
+    <div class="bf-live-tabs" role="group" aria-label="Signal filters">
+      ${filters.map(([name], i) => `<button type="button" aria-pressed="${i === 0}">${name}</button>`).join('')}
+    </div>
+    <fieldset class="bf-live-panel">
+      <legend>${filters[0][0]}</legend>
+      <label><input type="radio" name="bf-scope" value="any" checked><span>${filters[0][1]}</span></label>
+      <label><input type="radio" name="bf-scope" value="specific"><span>${filters[0][2]}</span></label>
+    </fieldset>
+    <p class="bf-live-result" aria-live="polite">Filter: <span class="bf-chip">${filters[0][1]} &nbsp;×</span></p>
+  </div>`
+}
 
 const examples = [
   {
@@ -56,7 +77,6 @@ function enlargeable(label: string, content: string) {
 }
 
 export function benefitFlowStory(story: Case) {
-  const [sheet] = story.shots
   return `<div class="bf-case">
     <header class="bf-head bf-inner bf-split">
       <div>
@@ -65,12 +85,19 @@ export function benefitFlowStory(story: Case) {
       </div>
       <p class="bf-copy">${story.intro}</p>
     </header>
+    <ul class="bf-shipped bf-inner" aria-label="Shipped to customers">
+      ${shipped.map(([date, what]) => `<li><b>${date}</b><span>${what}</span></li>`).join('')}
+    </ul>
 
     <section class="bf-inner" id="feed" aria-labelledby="feed-title">
       <div class="bf-cover">${enlargeable('Opportunity Feed', feedScreen())}</div>
       <div class="bf-caption bf-split">
         <div><h2 id="feed-title">The <em>feed.</em></h2><small>${story.note}</small></div>
-        <p class="bf-copy">${story.problem} ${story.did[0]}</p>
+        <div>
+          <p class="bf-copy">${story.problem} ${story.did[0]}</p>
+          <ol class="bf-notes">${feedNotes.map(note => `<li>${note}</li>`).join('')}</ol>
+          <p class="bf-instead"><b>Instead of</b> one blended score that hid why an account ranked high.</p>
+        </div>
       </div>
     </section>
 
@@ -78,10 +105,12 @@ export function benefitFlowStory(story: Case) {
       <article>
         <div class="bf-detail" aria-hidden="true">${sidebarScreen()}</div>
         <h2>The sidebar.</h2><p class="bf-copy">${story.did[1]}</p>
+        <p class="bf-instead"><b>Instead of</b> a top bar and a separate search page that took brokers out of what they were doing.</p>
       </article>
       <article>
         <div class="bf-detail" aria-hidden="true">${agentScreen()}</div>
         <h2>The Agent.</h2><p class="bf-copy">${story.did[2]}</p>
+        <p class="bf-instead"><b>Instead of</b> an empty chat box that left brokers guessing what to ask.</p>
       </article>
     </section>
 
@@ -95,11 +124,7 @@ export function benefitFlowStory(story: Case) {
           <div class="bf-roles">
             <article><h3>Alfred</h3><p>I brief Alfred in Spanish. He sorts incoming requests and sends each one to the right project.</p></article>
             <article><h3>Project offices</h3><p>Each project has its own Claude session with a brief, past decisions and a working prototype. I can pick up where I left off.</p></article>
-            <article><h3>Design reviewers</h3><p>I bring them a screenshot or a prototype. I ask each specialist for up to three findings. I can dig into the reasoning behind any of them.</p></article>
-            <details>
-              <summary>Meet the nine reviewers</summary>
-              <dl>${specialists.map(([name, role]) => `<div><dt>${name}</dt><dd>${role}</dd></div>`).join('')}</dl>
-            </details>
+            <article><h3>Seven critics</h3><p>Before a screen goes to review, seven AI critics read it, each through one lens: the user, patterns, layout, copy, the design system, front-end code and data. I decide which findings matter.</p></article>
           </div>
         </div>
         <div class="bf-lesson">
@@ -113,9 +138,9 @@ export function benefitFlowStory(story: Case) {
       <div>
         <h2 id="system-title">The design <em>system.</em></h2>
         <p class="bf-copy">I build prototypes with the same React components we ship. Engineers can open a specific state, try the interaction and check it against the acceptance criteria I write.</p>
-        <p class="bf-copy">When a customer needed to find every company that switched brokers, I added an “any change” option. I built the control once and reused it across four filters.</p>
+        <p class="bf-copy">When a customer needed to find every company that switched brokers, I added an “any change” option. I built the control once and reused it across four filters. Try it.</p>
       </div>
-      ${enlargeable(sheet.caption, `<img src="${sheet.src}" alt="${sheet.caption}" width="2000" height="1250" decoding="async">`)}
+      ${liveControl()}
     </section>
 
     <section class="bf-inner bf-split bf-handbook" id="handbook" aria-labelledby="book-title">
@@ -134,7 +159,29 @@ export function benefitFlowStory(story: Case) {
   </div>`
 }
 
+function bindLiveControl() {
+  const live = document.querySelector<HTMLElement>('[data-bf-live]')
+  if (!live) return
+  const tabs = live.querySelectorAll<HTMLButtonElement>('.bf-live-tabs button')
+  const legend = live.querySelector('legend')!
+  const options = live.querySelectorAll<HTMLInputElement>('input')
+  const labels = live.querySelectorAll<HTMLSpanElement>('label span')
+  const chip = live.querySelector('.bf-chip')!
+  let active = 0
+  const render = () => {
+    const [name, any, specific, example] = filters[active]
+    legend.textContent = name
+    labels[0].textContent = any
+    labels[1].textContent = specific
+    chip.innerHTML = `${options[0].checked ? any : `${specific}: ${example}`} &nbsp;×`
+    tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === active)))
+  }
+  tabs.forEach((tab, i) => { tab.onclick = () => { active = i; render() } })
+  options.forEach(option => { option.onchange = render })
+}
+
 export function bindBenefitFlow() {
+  bindLiveControl()
   const buttons = document.querySelectorAll<HTMLButtonElement>('.bf-index button')
   const rules = document.querySelectorAll<HTMLElement>('#bf-rule article')
   buttons.forEach((button, i) => {
