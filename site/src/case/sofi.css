@@ -311,3 +311,5 @@
   .sf-pair { grid-template-columns: minmax(0, 1fr) minmax(0, .42fr) }
   .sf-pin { width: 24px; height: 24px; font-size: 12px }
 }
+
+.sf-nowrap { white-space: nowrap }

@@ -178,7 +178,7 @@ function decisions(figure: (shot: Shot) => string) {
       <p>A family reading about Disney can ask for a price right there. The form opens with Orlando and Disney already picked, and asks about the trip before it asks for a phone number.</p>
       <ol class="sf-notes"><li>The button names the park the family was reading about.</li><li>The park is already chosen, so the first step is one tap.</li></ol>
       <p class="sf-instead"><b>Instead of</b> a blank form that started with contact details.</p>
-      <p class="sf-result"><b>54%</b> of people who start the form send it, Nov&nbsp;13 – Dec&nbsp;10,&nbsp;2026.</p>
+      <p class="sf-result"><b>54%</b> of people who start the form send it, <span class="sf-nowrap">Nov 13 to Dec 10, 2026</span>.</p>
     </div>
   </section>`
 }
