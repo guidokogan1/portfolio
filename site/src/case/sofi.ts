@@ -174,9 +174,9 @@ function decisions(figure: (shot: Shot) => string) {
     <div class="sf-decision-media">${pinned(figure({ src: 'work/sofi-guides.jpg', caption: 'A guide for every month of the year', kind: 'screen' }), [{ x: 2.6, y: 27 }])}</div>
     <div class="sf-decision-copy">
       <h2 id="guides-title">Answer once, <em>for everyone.</em></h2>
-      <p>Families kept asking when to go, what it costs and what is worth it. I turned Sofi’s answers into guides by month and by park, written in her voice.</p>
-      <ol class="sf-notes"><li>Each month says what to expect: weather, crowds, events and prices.</li></ol>
-      <p class="sf-instead"><b>Instead of</b> answering the same question again in every message.</p>
+      <p>“When should we go to Disney?” “How much will it cost?” Sofi kept answering the same questions from families planning a trip. I turned her answers into guides by month and by park, written in her voice.</p>
+      <ol class="sf-notes"><li>Each monthly guide covers weather, crowds, events and prices.</li></ol>
+      <p class="sf-instead">Families searching Google for those answers can discover Sofi and request a quote. When someone asks her directly, she can send a link to the exact guide on her own site.</p>
       <p class="sf-result"><b>199</b> pages, and up to 75,100 Google search impressions in 28 days.</p>
     </div>
   </section>

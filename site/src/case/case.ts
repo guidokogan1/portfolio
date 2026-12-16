@@ -68,10 +68,10 @@ const stats = () => (story.stats ? `<section class="case-stats">${story.stats.ma
 
 const standardCase = () => `
   <section class="case-head">
-    <p class="case-meta reveal"><span>${pad(index + 1)} / ${pad(projects.length)}</span><span>${project.year}</span>${story.via ? `<span>${story.via}</span>` : ''}<span>${project.role}</span>${tag}</p>
+    <p class="case-meta reveal"><span>${pad(index + 1)} / ${pad(projects.length)}</span><span>${project.year}</span>${story.via ? `<span>${story.via}</span>` : ''}<span>${project.role}</span>${isSofi ? '' : tag}</p>
     <h1><span class="line"><span>${project.title}</span></span></h1>
     <p class="case-intro reveal">${story.intro}</p>
-    ${visit ? `<div class="case-links reveal">${visit}${isSofi ? '<a href="#team">Meet the team ↓</a><a href="#analytics">See the numbers ↓</a>' : ''}</div>` : ''}
+    ${visit ? `<div class="case-links reveal">${visit}</div>` : ''}
   </section>
   ${isSofi ? stats() : ''}
   <section class="case-cover${isSofi ? ' sf-cover' : ''}">${figure(cover)}</section>
