@@ -301,13 +301,11 @@
 .sf-growth li p { margin-top: 6px; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.4; color: var(--night); text-wrap: pretty }
 
 .sf-decision { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: min(6vw, 96px); align-items: center }
-.sf-decision.sf-flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) }
-.sf-decision.sf-flip .sf-decision-media { order: 2 }
+.sf-decision.sf-flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr) }
 .sf-decision h2 { font-size: clamp(44px, 4.6vw, 72px) }
 .sf-decision h2 em { display: block }
 .sf-decision-copy > p:first-of-type { margin-top: 24px; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.47; color: var(--soft); text-wrap: pretty }
 .sf-notes { margin-top: 24px; display: grid; gap: 12px; list-style: none; counter-reset: sf-note }
-.sf-decision.sf-flip .sf-notes { counter-reset: sf-note 0 }
 .sf-notes li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.45; color: var(--night); counter-increment: sf-note; text-wrap: pretty }
 .sf-notes li::before, .sf-pin { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: white; background: var(--cobalt); font-size: 14px; font-weight: 600; font-style: normal }
 .sf-notes li::before { content: counter(sf-note) }
@@ -318,19 +316,35 @@
 .sf-pinned { position: relative; display: block }
 .sf-pinned > img { display: block; width: 100%; height: auto }
 .sf-pin { position: absolute; translate: -50% -50%; box-shadow: 0 0 0 6px #1f4fd140, 0 8px 18px #0a133040 }
-.sf-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .36fr); gap: clamp(18px, 2.4vw, 36px); align-items: end }
-.sf-pair .cs-shot.is-phone { width: 100% }
-.sf-pair .handset { padding: 6px; border-radius: 30px }
-.sf-pair .handset img { border-radius: 24px }
 .sf-next { max-width: 1280px; border-top: 1px solid var(--divider); padding-top: clamp(48px, 5vw, 80px) }
 .sf-next h2 { font-size: clamp(36px, 3.4vw, 54px) }
-.sf-next h2 + p { max-width: 52ch }
+.sf-next p { max-width: 60ch; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; color: var(--soft); margin-top: 1em; text-wrap: pretty }
+
+.sf-form {
+  width: min(100%, 520px);
+  justify-self: center;
+  background: white;
+  color: #18141d;
+  padding: clamp(22px, 3vw, 40px);
+  border-radius: 20px;
+  box-shadow: 0 20px 68px #1b185018, 0 1px 4px #1b18500a;
+  font-size: clamp(15px, 1.22vw, 18px);
+  line-height: 1.35;
+}
+.sf-form-step { font-size: 14px; font-weight: 550 }
+.sf-form-step::after { content: ''; display: block; height: 5px; margin-top: 10px; border-radius: 6px; background: linear-gradient(90deg, #ea3188, #8874de 20%, #f3f3f6 20%) }
+.sf-form h3 { font-size: 1.48em; margin-top: 1em; letter-spacing: -.025em; font-weight: 620 }
+.sf-form p { margin: 1.24em 0 .58em; font-weight: 540 }
+.sf-choice { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px }
+.sf-parks { grid-template-columns: 1fr }
+.sf-choice span { background: #fff; border: 1px solid #e1e1e6; border-radius: 12px; padding: .75em .88em; font-weight: 500 }
+.sf-choice small { display: block; margin-top: 4px; color: #626372; font-size: .8em; font-weight: 400 }
+.sf-choice .sf-selected { color: #524b9d; border-color: #a7a0d8; background: #f9f8ff }
+.sf-selected::before { content: '✓'; float: right; margin-left: 2px }
 
 @media (max-width: 880px) {
   .sf-growth, .sf-decision { grid-template-columns: minmax(0, 1fr); gap: 40px }
   .sf-decision.sf-flip { grid-template-columns: minmax(0, 1fr) }
-  .sf-decision.sf-flip .sf-decision-media { order: 0 }
-  .sf-pair { grid-template-columns: minmax(0, 1fr) minmax(0, .42fr) }
   .sf-pin { width: 24px; height: 24px; font-size: 12px }
 }
 

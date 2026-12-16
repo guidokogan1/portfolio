@@ -1,6 +1,7 @@
 import type { Case } from './cases'
 import { agentScreen, feedScreen, sidebarScreen } from './benefitflow-screens'
 import './benefitflow.css'
+import { agentStory, bindAgentStory } from './benefitflow-agent'
 
 const shipped = [
   ['Jun 2026', 'The Agent’s welcome goes live'],
@@ -110,9 +111,30 @@ export function benefitFlowStory(story: Case) {
       <article>
         <div class="bf-detail" aria-hidden="true">${agentScreen()}</div>
         <h2>The Agent.</h2><p class="bf-copy">${story.did[2]}</p>
-        <p class="bf-copy">Next, I want the Agent to suggest a useful action before a broker asks. On an account nearing renewal, for example, it could offer to draft an email.</p>
+        <p class="bf-copy">I kept the conversation beside the account so brokers can check the details while they work.</p>
+        <a class="bf-story-link" href="#agent-story">Explore how the Agent evolved ↓</a>
       </article>
     </section>
+
+    <section class="bf-inner bf-split bf-system" id="system" aria-labelledby="system-title">
+      <div>
+        <h2 id="system-title">The design <em>system.</em></h2>
+        <p class="bf-copy">I build prototypes with the same React components we ship. Engineers can open a specific state, try the interaction and check it against the acceptance criteria I write.</p>
+        <p class="bf-copy">When a customer needed to find every company that switched brokers, I added an “any change” option. I built the control once and reused it across four filters. Try it.</p>
+      </div>
+      ${liveControl()}
+    </section>
+
+    <section class="bf-inner bf-split bf-handbook" id="handbook" aria-labelledby="book-title">
+      <div>
+        <h2 id="book-title">The design <em>handbook.</em></h2>
+        <p class="bf-copy">I wrote a handbook for the decisions that kept coming up in review. Which component fits? What should the label say? What happens when there’s no data?</p>
+        <p class="bf-copy">I turned those rules into Claude skills in the product repository. Engineers can use them while they code. When we settle a new pattern, I update the examples alongside the components.</p>
+      </div>
+      ${handbook()}
+    </section>
+
+    ${agentStory()}
 
     <section class="bf-lab" id="agents" aria-labelledby="agent-title">
       <div class="bf-inner">
@@ -137,23 +159,6 @@ export function benefitFlowStory(story: Case) {
       </div>
     </section>
 
-    <section class="bf-inner bf-split bf-system" id="system" aria-labelledby="system-title">
-      <div>
-        <h2 id="system-title">The design <em>system.</em></h2>
-        <p class="bf-copy">I build prototypes with the same React components we ship. Engineers can open a specific state, try the interaction and check it against the acceptance criteria I write.</p>
-        <p class="bf-copy">When a customer needed to find every company that switched brokers, I added an “any change” option. I built the control once and reused it across four filters. Try it.</p>
-      </div>
-      ${liveControl()}
-    </section>
-
-    <section class="bf-inner bf-split bf-handbook" id="handbook" aria-labelledby="book-title">
-      <div>
-        <h2 id="book-title">The design <em>handbook.</em></h2>
-        <p class="bf-copy">I wrote a handbook for the decisions that kept coming up in review. Which component fits? What should the label say? What happens when there’s no data?</p>
-        <p class="bf-copy">I turned those rules into Claude skills in the product repository. Engineers can use them while they code. When we settle a new pattern, I update the examples alongside the components.</p>
-      </div>
-      ${handbook()}
-    </section>
     <dialog class="bf-viewer" data-lenis-prevent aria-labelledby="bf-caption">
       <div><span id="bf-caption"></span><button aria-pressed="false">Zoom in</button>
         <button aria-label="Close preview" autofocus>×</button></div>
@@ -185,6 +190,7 @@ function bindLiveControl() {
 
 export function bindBenefitFlow() {
   bindLiveControl()
+  bindAgentStory()
   const buttons = document.querySelectorAll<HTMLButtonElement>('.bf-index button')
   const rules = document.querySelectorAll<HTMLElement>('#bf-rule article')
   buttons.forEach((button, i) => {

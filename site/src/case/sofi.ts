@@ -86,23 +86,23 @@ const insights = [
   {
     label: 'Quote form',
     title: 'Ask about the trip first.',
-    text: 'The biggest drop came at the first step. We were asking for a phone number before we’d even asked where the family wanted to go. I moved contact details to the end.',
+    text: 'I moved contact details to the end so families could start with the trip they had in mind. I tracked how many people started the form and how many sent a request.',
     metric: 'submitted the form',
     values: [['Submitted', submitted], ['Started only', starts - submitted]],
     note: '37 of 69 people submitted, compared with 39 of 87 (45%) in the previous 28 days. Both periods used the revised form.',
   },
   {
     label: 'First page',
-    title: 'Start where they land.',
-    text: 'Of the 37 people who submitted, 33 started on the quote page. I wanted it to be just as easy for a reader to ask for a price from a guide, so I carried their park choice into the form.',
+    title: 'Where did requests start?',
+    text: 'Of the 37 people who requested a quote, 33 landed directly on the form. To give guide readers a shorter path, I linked each guide to a form with the park already selected.',
     metric: 'landed on the form',
     values: [['Quote page', formLandings], ['Other pages', submitted - formLandings]],
     note: 'GA4 landing page for each visit that led to a request. The new guide links went live on Dec 11.',
   },
   {
     label: 'Sources',
-    title: 'Most families find her on Google.',
-    text: 'Search brings more visitors than every other channel combined. The 147 guides are written around the questions families type. I also taught the site to spot Instagram, TikTok and Facebook browsers, so those visits stop hiding as direct.',
+    title: 'Search led the way.',
+    text: 'Search accounted for over half of traffic in this breakdown, but only 2 of 37 quote requests. I added tracking for in-app browsers so Sofi can see which social channels bring families to the form.',
     metric: 'came from search',
     values: [['Search', 451], ['Direct', 348], ['Social and other', 49]],
     note: 'GA4 users by channel. Over the last 12 months, search brought 14,328 of 20,084 visitors (71%).',
@@ -112,7 +112,7 @@ const insights = [
 function dial(insight: typeof insights[number]) {
   const total = insight.values.reduce((sum, [, count]) => sum + count, 0)
   const main = insight.values[0][1]
-  // Each radial stroke is one user. Keep an open gap between adjacent strokes.
+  // Use one stroke per person for small groups and roughly 100 strokes for larger ones.
   const scale = total > 120 ? 100 / total : 1
   const ticks = insight.values.flatMap(([, count], group) => Array<number>(Math.round(count * scale)).fill(group))
   return `<div class="sf-dial">
@@ -164,8 +164,8 @@ function timeline() {
 
 type Pin = { x: number; y: number }
 
-function pinned(figure: string, pins: Pin[], first = 1) {
-  const marks = pins.map(({ x, y }, i) => `<i class="sf-pin" style="left:${x}%;top:${y}%" aria-hidden="true">${first + i}</i>`).join('')
+function pinned(figure: string, pins: Pin[]) {
+  const marks = pins.map(({ x, y }, i) => `<i class="sf-pin" style="left:${x}%;top:${y}%" aria-hidden="true">${i + 1}</i>`).join('')
   return figure.replace(/<img [^>]*>/, (image) => `<span class="sf-pinned">${image}${marks}</span>`)
 }
 
@@ -181,24 +181,36 @@ function decisions(figure: (shot: Shot) => string) {
     </div>
   </section>
   <section class="sf-wrap sf-decision sf-flip" aria-labelledby="quote-title">
-    <div class="sf-decision-media sf-pair">
-      ${pinned(figure({ src: 'work/sofi-guide-cta.jpg', caption: 'The end of a Disney guide', kind: 'screen' }), [{ x: 14, y: 64 }])}
-      ${pinned(figure({ src: 'work/sofi-quote-phone.jpg', caption: 'Disney, already picked', kind: 'phone' }), [{ x: 96, y: 74 }], 2)}
-    </div>
     <div class="sf-decision-copy">
       <h2 id="quote-title">From the guide <em>to the quote.</em></h2>
-      <p>A family reading about Disney can ask for a price right there. The form opens with Orlando and Disney already picked, and asks about the trip before it asks for a phone number.</p>
-      <ol class="sf-notes"><li>The button names the park the family was reading about.</li><li>The park is already chosen, so the first step is one tap.</li></ol>
-      <p class="sf-instead"><b>Instead of</b> a blank form that started with contact details.</p>
-      <p class="sf-result"><b>54%</b> of people who start the form send it, <span class="sf-nowrap">Nov 13 to Dec 10, 2026</span>.</p>
+      <p>I made the form pick up where the guide left off. A family reading about Disney in Orlando sees both choices filled in and can start planning the trip before sharing a phone number.</p>
+      <p class="sf-result"><b>${Math.round(100 * submitted / starts)}%</b> of people who started the form submitted it.<br><span class="sf-nowrap">Nov 13 to Dec 10, 2026</span></p>
     </div>
+    <figure class="sf-form" lang="es" role="img" aria-label="Primer paso del formulario de cotización, con Orlando y Disney World ya elegidos">
+      <div class="sf-form-step">Paso 1 de 5</div>
+      <h3>Tu destino</h3>
+      <p>¿Tenés visa americana o ESTA, y pasaporte vigente?</p>
+      <div class="sf-choice"><span>Sí</span><span>No</span></div>
+      <p>¿A dónde querés viajar?</p>
+      <div class="sf-choice">
+        <span class="sf-selected">Orlando<small>Disney World y Universal Orlando</small></span>
+        <span>California<small>Disneyland y Universal Hollywood</small></span>
+      </div>
+      <p>Destino deseado</p>
+      <div class="sf-choice sf-parks">
+        <span class="sf-selected">Solo Disney World Orlando</span>
+        <span>Solo Universal Studios Florida</span>
+        <span>Ambos</span>
+      </div>
+    </figure>
   </section>`
 }
 
 function next() {
   return `<section class="sf-wrap sf-next" aria-labelledby="sf-next-title">
     <h2 id="sf-next-title">What’s next.</h2>
-    <p>A second version of the portal, where Sofi manages every family’s trip, payments and documents in one place. It is in design now.</p>
+    <p>I built the client portal and the admin panel Sofi uses to manage trips, payments and documents. Next, I want to make it easier for families to reach their trip from the website.</p>
+    <p>For the second version of the site, I want to build a visual identity around Sofi’s own photos and the way she tells travel stories. Families who watch her videos should recognize her before they see her name.</p>
   </section>`
 }
 

@@ -64,7 +64,10 @@
 .bf-studies h2 { margin: 40px 0 18px; font-size: clamp(38px, 3.7vw, 60px) }
 .bf-studies p { max-width: 42ch }
 
+.bf-story-link { display: inline-block; margin-top: 20px; color: var(--cobalt); font-size: 17px; font-weight: 500 }
+.bf-story-link:hover { text-decoration: underline; text-underline-offset: 4px }
 .bf-lab {
+  margin-bottom: var(--bf-space);
   border-radius: clamp(20px, 2vw, 32px);
   margin-inline: 1.3vw;
   padding-block: clamp(88px, 8.2vw, 142px);
