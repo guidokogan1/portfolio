@@ -1,7 +1,7 @@
 .bf-story {
   --agent-line: #dce4f0;
   margin: 0 1.3vw var(--bf-space);
-  padding: clamp(62px, 6vw, 98px) 0;
+  padding: clamp(52px, 5vw, 82px) 0;
   border-radius: clamp(20px, 2vw, 32px);
   background: #e2ecfc;
 }
@@ -11,7 +11,7 @@
   gap: 28px;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: clamp(34px, 3.7vw, 60px);
+  padding-bottom: clamp(28px, 2.8vw, 50px);
   border-bottom: 1px solid #244b8a29;
 }
 .bf-story-head h2 { font-size: clamp(48px, 4.65vw, 74px); margin: 0 }
@@ -37,7 +37,7 @@
   grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
   gap: min(7vw, 104px);
   align-items: center;
-  padding-top: clamp(38px, 4.2vw, 64px);
+  padding-top: clamp(34px, 3.8vw, 58px);
 }
 .bf-scene h3 {
   font-size: clamp(36px, 3.5vw, 56px);
@@ -75,9 +75,88 @@
   max-width: 83%;
   text-wrap: pretty;
 }
-.bf-criteria { list-style: none }
-.bf-criteria li { display: flex; justify-content: space-between; padding: .7em 0; border-top: 1px solid var(--agent-line); color: #506078 }
-.bf-criteria b { color: var(--night) }
+.bf-filters { display: grid }
+.bf-filters label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--agent-line);
+  color: #506078;
+  padding: .45em 0;
+}
+.bf-story select {
+  appearance: none;
+  font: inherit;
+  font-weight: 530;
+  cursor: pointer;
+  color: #1745ad;
+  border: 1px solid #ccdafa;
+  border-radius: 10px;
+  background: #edf3ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='m2 2 5 5 5-5' fill='none' stroke='%231745ad' stroke-width='1.5'/%3E%3C/svg%3E") right .78em center no-repeat;
+  padding: .58em 2.3em .58em .84em;
+  min-height: 42px;
+  max-width: 100%;
+}
+.bf-story select:hover { border-color: var(--cobalt) }
+.bf-filters select { width: 9.2em }
+.bf-prompt-picker { display: grid; gap: 8px; font-size: .9em; color: #456084; font-weight: 520 }
+.bf-prompt-picker select { width: 100%; font-size: max(16px, 1.12em); min-height: 50px; text-overflow: ellipsis }
+.bf-launch, .bf-study, .bf-principle {
+  margin-top: 1.65em;
+  border-top: 1px solid #244b8a29;
+  padding-top: 1.35em;
+  font-size: clamp(16px, 1.24vw, 19px);
+  line-height: 1.44;
+  text-wrap: pretty;
+}
+.bf-launch { display: flex; align-items: start; gap: 1.25em }
+.bf-launch strong, .bf-total strong {
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1;
+  font-size: 3em;
+  color: var(--cobalt);
+}
+.bf-study figcaption { margin-bottom: 15px; font-weight: 540 }
+.bf-study div { display: grid; grid-template-columns: 5.25em 1fr 3.2em; align-items: center; margin-top: 10px; gap: 10px }
+.bf-study span, .bf-study i { display: block; height: .63em; border-radius: 30px; background: #c8d9f5 }
+.bf-study i { background: var(--cobalt) }
+.bf-study b { text-align: right; font-weight: 540; font-variant-numeric: tabular-nums }
+.bf-principle { color: var(--night); font-weight: 500 }
+#bf-answer { display: flex; flex-direction: column; gap: 1.2em; flex: 1 }
+.bf-rule { border-top: 1px solid var(--agent-line); padding-top: 1em; color: #435676; font-size: .92em; text-wrap: pretty }
+.bf-rule b { color: #15243c }
+.bf-choices + .bf-rule { margin-top: auto }
+.bf-list + .bf-rule { border: 0; padding-top: 0 }
+.bf-choices { display: grid; gap: .48em }
+.bf-choices button { text-align: left; color: #163c87; font-weight: 520; padding: .6em .85em; min-height: 43px; font-size: .94em }
+.bf-buttons { display: flex; flex-wrap: wrap; align-content: start }
+.bf-buttons button { border: 1px solid #bdcff3; border-radius: 10px }
+.bf-list {
+  max-height: 11.2em;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #93b0e5 transparent;
+  gap: 0;
+  border-block: 1px solid var(--agent-line);
+}
+.bf-list button, .bf-table > div { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; border-bottom: 1px solid var(--agent-line) }
+.bf-list button span { font-size: .92em; font-weight: 440; color: #425674; white-space: nowrap; text-align: right }
+.bf-table { max-height: 14em }
+.bf-table button, .bf-table > div { grid-template-columns: 1fr 3.6em 4.3em }
+.bf-table > div { padding: .6em .85em; font-size: .9em; color: #495f7b; position: sticky; top: 0; background: #f3f7fd; text-align: right }
+.bf-table > div span:first-child { text-align: left }
+.bf-choices button:hover, .bf-choices button:focus-visible { background: #eaf1ff; color: var(--cobalt) }
+.bf-list button:focus-visible { outline-offset: -3px }
+.bf-total { display: flex; align-items: baseline; gap: .75em }
+.bf-profile strong { font-size: 1.24em; font-weight: 580; letter-spacing: -.02em }
+.bf-profile p { color: #425674; margin-top: 5px; font-size: .96em }
+.bf-context { color: #526581; font-size: .87em; margin-top: 1.3em; text-wrap: pretty }
+.bf-controls { margin-top: auto; display: flex; flex-wrap: wrap; gap: .65em; align-items: center }
+.bf-controls .bf-skip, .bf-turn .bf-back, .bf-context button { padding: .55em .4em; color: #214b9d; font-weight: 510; align-self: start }
+.bf-controls .bf-skip { min-height: 44px; font-size: .94em }
+.bf-turn .bf-back, .bf-context button { padding: 0 }
+.bf-controls .bf-skip:hover, .bf-turn .bf-back:hover, .bf-context button:hover { text-decoration: underline; text-underline-offset: .2em }
 .bf-turn .bf-action {
   margin-top: auto;
   align-self: start;
@@ -94,23 +173,6 @@
 }
 .bf-action span { font-size: 1.18em; line-height: 1 }
 .bf-turn .bf-action:hover { background: var(--night) }
-.bf-matches { display: grid; gap: 3px }
-.bf-matches button {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: .58em .86em;
-  text-align: left;
-  font-size: .93em;
-  font-weight: 560;
-  border-radius: 9px;
-}
-.bf-matches small { display: block; color: #516580; font-weight: 430; margin-top: 2px }
-.bf-matches span:last-child { white-space: nowrap; font-weight: 470 }
-.bf-matches [aria-pressed="false"]:hover { background: #f5f8fe }
-.bf-matches [aria-pressed="true"] { color: var(--cobalt); background: #ebf2ff }
-.bf-finding { font-size: .92em; color: #334969; text-wrap: pretty }
 .bf-recommendation { font-size: 1.38em; font-weight: 540; line-height: 1.2; letter-spacing: -.02em; text-wrap: pretty }
 .bf-evidence { color: #365789; font-size: .94em; line-height: 1.65; text-wrap: pretty; margin: 10px 0 20px }
 .bf-premiums, .bf-draft { border-top: 1px solid var(--agent-line); padding-top: 1em; font-size: .95em }
@@ -138,6 +200,11 @@
   .bf-conversation { --inset: clamp(14px, 4.5vw, 24px); border-radius: 16px }
   .bf-turn { min-height: 0 }
   .bf-query { max-width: 96% }
-  .bf-matches button { padding-inline: 9px }
-  .bf-criteria li { font-size: .93em }
+  .bf-launch { flex-wrap: wrap; gap: 12px }
+  .bf-filters select { width: 8.9em; padding-left: .55em; padding-right: 1.75em; background-position: right .56em center }
+  .bf-turn { gap: 1em }
+  .bf-controls { gap: .45em }
+  .bf-list button, .bf-table > div { padding-inline: 5px }
+  .bf-table button, .bf-table > div { grid-template-columns: 1fr 3em 3.65em; font-size: 14px }
+  .bf-study div { font-size: 15px }
 }
