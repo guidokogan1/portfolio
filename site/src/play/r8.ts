@@ -211,7 +211,7 @@ function railSection() {
     .map(
       (project) => `<a class="rail-panel" href="case.html?p=${project.slug}">
         <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>${project.url ?? project.title.toLowerCase().replace(/\s/g, '') + '.com'}</span></div><img src="${project.image}" alt="${project.title}" loading="lazy" /></div>
-        <div class="rail-caption"><h3>${project.title}</h3>${tag(project)}<p>${project.role} · ${project.year}</p><span class="rail-more">See the work <b>→</b></span></div>
+        <div class="rail-caption"><h3>${project.title}</h3>${tag(project)}<p>${project.role} · ${project.year}</p><span class="rail-more">See the work</span></div>
       </a>`,
     )
     .join('')
@@ -237,7 +237,7 @@ function mock(layout: 'center' | 'split' | 'grid' | 'phone', extra = '') {
 
 function screenSection() {
   const steps = moves.map((move, index) => `<li class="screen-step" data-step="${index}"><span>${move.number}<i> / ${String(moves.length).padStart(2, '0')}</i></span><div><h3>${move.title}</h3><p>${move.text}</p><div class="tools">${toolChips(move.tools)}</div></div></li>`).join('')
-  const codeLines = buildCode.split('\n').map((line, index) => `<span style="--line:${(index * 0.1).toFixed(2)}">${escape(line) || '&nbsp;'}</span>`).join('')
+  const codeLines = buildCode.split('\n').map((line, index) => `<span style="--line:${(index * 0.04).toFixed(2)}">${escape(line) || '&nbsp;'}</span>`).join('')
   const pins = review.map((pin, index) => `<div class="pin" style="left:${pin.x * 100}%;top:${pin.y * 100}%"><b>${index + 1}</b><p><strong>${pin.who}</strong>${pin.text}</p></div>`).join('')
   const chips = [
     ['#0b0c10', 'Ink'],
@@ -353,7 +353,13 @@ function darkTop() {
 
 function interactions() {
   gsap.utils.toArray<HTMLElement>('.section-head .line > span, .transform-copy .line > span, .day-copy .line > span, .screen-copy .line > span, .rail-head .line > span').forEach((line) => gsap.from(line, { yPercent: 100, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: line, start: 'top 88%' } }))
-  if (document.querySelector('.statement')) gsap.fromTo('.statement .word', { opacity: 0.16 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top 78%', end: 'bottom 50%', scrub: true } })
+  const statement = document.querySelector('p.statement')
+  if (statement && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.fromTo(statement.querySelectorAll('.word'), { opacity: 0.16 }, {
+      opacity: 1, stagger: 0.1, ease: 'none',
+      scrollTrigger: { trigger: statement, start: 'top 92%', end: 'top 46%', scrub: true },
+    })
+  }
   if (document.querySelector('.story-text')) gsap.from('.story-text', { opacity: 0, y: 40, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.story-text', start: 'top 85%' } })
   gsap.utils.toArray<HTMLElement>('.index-row, .move').forEach((row) => gsap.from(row, { y: 40, opacity: 0, duration: 1, ease: 'expo.out', clearProps: 'opacity,transform', scrollTrigger: { trigger: row, start: 'top 92%' } }))
   const transform = document.querySelector('.transform-pin')

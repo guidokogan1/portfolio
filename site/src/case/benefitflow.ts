@@ -105,12 +105,12 @@ export function benefitFlowStory(story: Case) {
       <article>
         <div class="bf-detail" aria-hidden="true">${sidebarScreen()}</div>
         <h2>The sidebar.</h2><p class="bf-copy">${story.did[1]}</p>
-        <p class="bf-instead"><b>Instead of</b> a top bar and a separate search page that took brokers out of what they were doing.</p>
+        <p class="bf-copy">I moved Learning out of a menu and into the sidebar so brokers can find help while they work. The same layout gives new tools a clear place to go.</p>
       </article>
       <article>
         <div class="bf-detail" aria-hidden="true">${agentScreen()}</div>
         <h2>The Agent.</h2><p class="bf-copy">${story.did[2]}</p>
-        <p class="bf-instead"><b>Instead of</b> an empty chat box that left brokers guessing what to ask.</p>
+        <p class="bf-copy">Next, I want the Agent to suggest a useful action before a broker asks. On an account nearing renewal, for example, it could offer to draft an email.</p>
       </article>
     </section>
 
@@ -128,8 +128,11 @@ export function benefitFlowStory(story: Case) {
           </div>
         </div>
         <div class="bf-lesson">
-          <h3>Seven critics approved a table. <em>I sent it back.</em></h3>
-          <p class="bf-copy">Before design review, I run a separate set of AI critics. All seven missed how different that table looked from the rest of the product. Now they compare each new screen with one I’ve approved, side by side at the same width.</p>
+          <h3>Design questions, <em>right in Slack.</em></h3>
+          <div>
+            <p class="bf-copy">I built a Slack channel where I can share a screen and ask my agents questions like “Would a broker know what to do next?” I use my corrections to teach them how I make design decisions at BenefitFlow.</p>
+            <p class="bf-copy">My goal is for anyone at the company to ask them in any channel. Eventually, I’d like them to spot when a design decision needs a second look and speak up on their own.</p>
+          </div>
         </div>
       </div>
     </section>

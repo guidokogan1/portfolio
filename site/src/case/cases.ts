@@ -16,8 +16,8 @@ export const cases: Record<string, Case> = {
     problem: 'Why call this company today?',
     did: [
       'I put the reason under the company name and gave fit and signal strength separate columns. I built the rows in React to see how they held up with long names and multiple signals.',
-      'I moved navigation into one sidebar. Search expands in place, and the sidebar folds down to icons to make room for the Agent.',
-      'I designed the Agent’s welcome experience around tasks brokers already know. I put actions like drafting an email in the opening panel so brokers can get started with the account still in view.',
+      'As BenefitFlow grew, settings ended up in three different places. I brought them together under Settings and gave Agent and Enrich a place alongside Search and Lists in one sidebar.',
+      'I studied how leading AI tools handle conversations and designed the entire BenefitFlow Agent experience. I also coded the welcome screen, where brokers can start with a task like drafting an email or summarizing a profile.',
     ],
     shots: [
       { src: 'work/benefitflow-6.jpg', caption: 'Design system · Components and patterns' },
